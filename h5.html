@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>长征红军在重庆——追寻巴渝大地上的红色足迹</title>
+  <style>
+    /* ============================================================
+       全局设计变量：中国红、鎏金色、复古米白纸张底色
+       ============================================================ */
+    :root {
+      --red-primary: #A61C1C;
+      --red-deep: #6E0E0E;
+      --red-bright: #C82828;
+      --gold-primary: #D4AF37;
+      --gold-light: #F3E3A1;
+      --gold-dark: #9B7918;
+      --paper-bg: #F7F3E9;
+      --paper-card: #FDFBF5;
+      --paper-warm: #EFE7D6;
+      --ink-dark: #2C1D18;
+      --ink-muted: #66524B;
+      --border-gold: rgba(212, 175, 55, 0.45);
+      --shadow-card: 0 8px 24px rgba(110, 14, 14, 0.12);
+      --font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-sans);
+      color: var(--ink-dark);
+      background: #1C0A0A;
+      user-select: none;
+    }
+
+    /* ============================================================
+       PC 端居中模拟手机框 + 移动端全屏自适应
+       ============================================================ */
+    .stage-wrapper {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(166, 28, 28, 0.28), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.15), transparent 50%),
+        linear-gradient(145deg, #1E0B0B 0%, #120606 100%);
+      position: relative;
+    }
+
+    /* PC 端背景提示文案 */
+    .pc-hint {
+      display: none;
+    }
+
+    .phone-frame {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      background: var(--paper-bg);
+    }
+
+    @media (min-width: 520px) {
+      .phone-frame {
+        width: 375px;
+        height: 667px;
+        max-height: 92vh;
+        aspect-ratio: 375 / 667;
+        border-radius: 34px;
+        border: 7px solid #2D1814;
+        box-shadow:
+          0 0 0 2px rgba(212, 175, 55, 0.45),
+          0 28px 70px rgba(0, 0, 0, 0.72),
+          inset 0 0 12px rgba(0, 0, 0, 0.2);
+      }
+      .pc-hint {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        position: fixed;
+        bottom: 20px;
+        right: 24px;
+        color: rgba(243, 227, 161, 0.72);
+        font-size: 12px;
+        letter-spacing: 0.5px;
+        text-align: right;
+        pointer-events: none;
+      }
+    }
+
+    /* ============================================================
+       顶部固定操作栏：页码标徽 + 右上角音乐开关
+       ============================================================ */
+    .top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .top-badge {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(247, 243, 233, 0.88);
+      border: 1px solid var(--border-gold);
+      font-size: 11px;
+      color: var(--red-primary);
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      backdrop-filter: blur(6px);
+      transition: all 0.3s ease;
+    }
+
+    .top-badge.on-dark {
+      background: rgba(110, 14, 14, 0.68);
+      color: var(--gold-light);
+      border-color: rgba(212, 175, 55, 0.55);
+    }
+
+    .top-badge .star-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--red-primary);
+      transform: rotate(45deg);
+    }
+    .top-badge.on-dark .star-dot {
+      background: var(--gold-primary);
+    }
+
+    /* 音乐按钮 */
+    .music-btn {
+      pointer-events: auto;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-primary);
+      background: rgba(166, 28, 28, 0.9);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+      position: relative;
+      transition: transform 0.2s ease, background 0.3s ease;
+    }
+
+    .music-btn:active {
+      transform: scale(0.92);
+    }
+
+    .music-btn.playing svg {
+      animation: spinSlow 4.5s linear infinite;
+    }
+
+    .music-btn.muted::after {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 2px;
+      background: var(--gold-light);
+      transform: rotate(-45deg);
+      border-radius: 2px;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* ============================================================
+       全屏垂直翻页容器
+       ============================================================ */
+    .pages-track {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .page {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--paper-bg);
+      /* 复古纸张细腻质感纹理 */
+      background-image:
+        radial-gradient(rgba(166, 28, 28, 0.03) 1px, transparent 0),
+        radial-gradient(rgba(212, 175, 55, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+    /* 四角传统回纹装饰框（内页通用） */
+    .corner-ornament {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0.72;
+    }
+    .corner-tl { top: 10px; left: 10px; border-top: 2px solid var(--gold-primary); border-left: 2px solid var(--gold-primary); }
+    .corner-tr { top: 10px; right: 10px; border-top: 2px solid var(--gold-primary); border-right: 2px solid var(--gold-primary); }
+    .corner-bl { bottom: 10px; left: 10px; border-bottom: 2px solid var(--gold-primary); border-left: 2px solid var(--gold-primary); }
+    .corner-br { bottom: 10px; right: 10px; border-bottom: 2px solid var(--gold-primary); border-right: 2px solid var(--gold-primary); }
+
+    /* 页面内容容器与入场动画 */
+    .page-inner {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 54px 18px 42px;
+      position: relative;
+      z-index: 4;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .page-inner::-webkit-scrollbar { display: none; }
+
+    .anim-item {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .page.active .anim-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .page.active .delay-1 { transition-delay: 0.08s; }
+    .page.active .delay-2 { transition-delay: 0.2s; }
+    .page.active .delay-3 { transition-delay: 0.34s; }
+    .page.active .delay-4 { transition-delay: 0.48s; }
+
+    /* 通用章节标题 */
+    .section-header {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .section-tag {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--red-primary);
+      border: 1px solid rgba(166, 28, 28, 0.35);
+      background: rgba(166, 28, 28, 0.06);
+      padding: 2px 10px;
+      border-radius: 2px;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--red-deep);
+      letter-spacing: 1px;
+      line-height: 1.3;
+    }
+    .title-divider {
+      width: 96px;
+      height: 10px;
+      margin: 5px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .title-divider::before,
+    .title-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+    }
+    .title-divider span {
+      width: 6px;
+      height: 6px;
+      background: var(--red-primary);
+      transform: rotate(45deg);
+    }
+
+    /* ============================================================
+       通用图片占位容器样式（方便替换真实历史图片）
+       ============================================================ */
+    .img-slot {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-gold);
+      background: linear-gradient(135deg, #8B1515 0%, #560B0B 100%);
+      box-shadow: 0 6px 16px rgba(110, 14, 14, 0.16);
+    }
+    .img-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .img-slot-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 18px 10px 7px;
+      background: linear-gradient(to top, rgba(35, 8, 8, 0.88), transparent);
+      color: var(--gold-light);
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .img-size-badge {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(212, 175, 55, 0.22);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      color: #FFF4CC;
+    }
+
+    /* ============================================================
+       右侧进度指示器 & 底部翻页引导箭头
+       ============================================================ */
+    .page-dots {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 35;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .dot-btn {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(166, 28, 28, 0.28);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      padding: 0;
+    }
+    .dot-btn.active {
+      height: 18px;
+      background: var(--red-primary);
+      box-shadow: 0 0 6px rgba(166, 28, 28, 0.45);
+    }
+    .page-dots.on-dark .dot-btn {
+      background: rgba(243, 227, 161, 0.35);
+    }
+    .page-dots.on-dark .dot-btn.active {
+      background: var(--gold-primary);
+      box-shadow: 0 0 8px rgba(212, 175, 55, 0.65);
+    }
+
+    .next-arrow {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 35;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--red-primary);
+      font-size: 11px;
+      opacity: 0.85;
+      animation: floatArrow 1.8s ease-in-out infinite;
+    }
+    .next-arrow.on-dark {
+      color: var(--gold-light);
+    }
+    .next-arrow.hidden {
+      display: none;
+    }
+    @keyframes floatArrow {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, -5px); }
+    }
+
+    /* ============================================================
+       第 1 页：封面页
+       ============================================================ */
+    .page-cover {
+      background: radial-gradient(circle at 50% 28%, #B72121 0%, #7B1111 58%, #470707 100%);
+      color: #FFF9EE;
+    }
+
+    .cover-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.32;
+      mix-blend-mode: luminosity;
+      z-index: 1;
+    }
+
+    #starCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .cover-silhouette {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0.92;
+    }
+
+    .cover-content {
+      flex: 1;
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 72px 24px 54px;
+      text-align: center;
+    }
+
+    .cover-emblem {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(212, 175, 55, 0.7);
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.2), rgba(71, 7, 7, 0.6));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 28px rgba(212, 175, 55, 0.35);
+      margin-bottom: 14px;
+    }
+
+    .cover-years {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      letter-spacing: 4px;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+      border-top: 1px solid rgba(212, 175, 55, 0.45);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 4px 14px;
+    }
+
+    .cover-title {
+      font-family: var(--font-serif);
+      font-size: 31px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      line-height: 1.3;
+      background: linear-gradient(180deg, #FFF7DF 0%, #E7C86E 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      margin-bottom: 12px;
+    }
+
+    .cover-subtitle {
+      font-size: 13px;
+      line-height: 1.8;
+      color: rgba(255, 244, 214, 0.9);
+      letter-spacing: 1px;
+      max-width: 290px;
+    }
+
+    .cover-quote-box {
+      padding: 10px 16px;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 8px;
+      background: rgba(58, 7, 7, 0.55);
+      backdrop-filter: blur(4px);
+      font-family: var(--font-serif);
+      font-size: 12px;
+      color: var(--gold-light);
+      line-height: 1.7;
+    }
+
+    .start-btn {
+      padding: 13px 34px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold-light);
+      background: linear-gradient(135deg, #D4AF37 0%, #B3871D 100%);
+      color: #420707;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 18px rgba(212, 175, 55, 0.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      animation: pulseGlow 2.2s ease-in-out infinite;
+    }
+    .start-btn:active { transform: scale(0.96); }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 8px 24px rgba(0,0,0,0.4), 0 0 14px rgba(212,175,55,0.4); }
+      50% { box-shadow: 0 8px 28px rgba(0,0,0,0.45), 0 0 26px rgba(243,227,161,0.75); }
+    }
+
+    /* ============================================================
+       第 2 页：历史背景简介
+       ============================================================ */
+    .history-img-slot {
+      height: 162px;
+      margin-bottom: 12px;
+    }
+
+    .paper-card {
+      background: var(--paper-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+
+    .paper-card p {
+      font-size: 13px;
+      line-height: 1.72;
+      color: var(--ink-dark);
+      text-align: justify;
+      margin-bottom: 8px;
+    }
+    .paper-card p:last-child { margin-bottom: 0; }
+
+    .highlight-red {
+      color: var(--red-primary);
+      font-weight: 700;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .stat-box {
+      background: linear-gradient(180deg, #FFFDF8 0%, #F4ECDA 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 8px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--red-primary);
+      line-height: 1.2;
+    }
+    .stat-label {
+      font-size: 10px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    /* ============================================================
+       第 3 页：长征在重庆 · 交互时间轴 / 足迹地图
+       ============================================================ */
+    .map-board {
+      position: relative;
+      background: linear-gradient(160deg, #FBF6EA 0%, #EFE4CE 100%);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 8px 10px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 10px;
+    }
+
+    .map-svg {
+      width: 100%;
+      height: 158px;
+      display: block;
+    }
+
+    .map-node {
+      cursor: pointer;
+    }
+    .map-node-ring {
+      fill: none;
+      stroke: var(--red-primary);
+      stroke-width: 1.5;
+      opacity: 0;
+    }
+    .map-node.active .map-node-ring {
+      opacity: 1;
+      animation: nodeRipple 1.6s ease-out infinite;
+    }
+    .map-node-dot {
+      fill: #FFF8E7;
+      stroke: var(--red-primary);
+      stroke-width: 2.5;
+      transition: all 0.25s ease;
+    }
+    .map-node.active .map-node-dot {
+      fill: var(--red-primary);
+      stroke: var(--gold-primary);
+      r: 7;
+    }
+    .map-node-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      fill: var(--ink-dark);
+      font-family: var(--font-sans);
+    }
+    .map-node.active .map-node-label {
+      fill: var(--red-primary);
+    }
+
+    @keyframes nodeRipple {
+      0% { r: 7; opacity: 0.9; }
+      100% { r: 17; opacity: 0; }
+    }
+
+    /* 时间轴切换胶囊 */
+    .timeline-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .timeline-tab {
+      border: 1px solid var(--border-gold);
+      background: var(--paper-card);
+      border-radius: 6px;
+      padding: 6px 2px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .timeline-tab .t-year {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--red-primary);
+    }
+    .timeline-tab .t-place {
+      display: block;
+      font-size: 10px;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+    .timeline-tab.active {
+      background: var(--red-primary);
+      border-color: var(--gold-primary);
+      box-shadow: 0 4px 10px rgba(166, 28, 28, 0.28);
+    }
+    .timeline-tab.active .t-year { color: var(--gold-light); }
+    .timeline-tab.active .t-place { color: #FFF9EE; }
+
+    /* 节点详情卡片 */
+    .node-detail-card {
+      background: var(--paper-card);
+      border: 1px solid var(--border-gold);
+      border-left: 4px solid var(--red-primary);
+      border-radius: 10px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow-card);
+      animation: fadeCard 0.32s ease;
+    }
+    @keyframes fadeCard {
+      from { opacity: 0.4; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .node-detail-top {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+      margin-bottom: 8px;
+    }
+    .node-thumb {
+      width: 104px;
+      height: 78px;
+      flex-shrink: 0;
+      border-radius: 7px;
+    }
+    .node-meta {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .node-time-pill {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--red-primary);
+      background: rgba(166, 28, 28, 0.09);
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+    }
+    .node-meta h3 {
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      color: var(--red-deep);
+      line-height: 1.3;
+      margin-bottom: 3px;
+    }
+    .node-meta .node-unit {
+      font-size: 11px;
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+    .node-story {
+      font-size: 12.2px;
+      line-height: 1.65;
+      color: var(--ink-dark);
+      text-align: justify;
+    }
+
+    /* ============================================================
+       第 4 页：红色精神与人物故事（可左右滑动卡片）
+       ============================================================ */
+    .story-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .story-tab-btn {
+      flex: 1;
+      padding: 7px 4px;
+      border-radius: 7px;
+      border: 1px solid var(--border-gold);
+      background: var(--paper-card);
+      color: var(--ink-muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .story-tab-btn.active {
+      background: linear-gradient(135deg, var(--red-primary), var(--red-deep));
+      color: var(--gold-light);
+      border-color: var(--gold-primary);
+      box-shadow: 0 4px 12px rgba(166, 28, 28, 0.25);
+    }
+
+    .carousel-viewport {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .carousel-track {
+      display: flex;
+      width: 100%;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      flex: 1;
+    }
+    .story-slide {
+      width: 100%;
+      flex-shrink: 0;
+      background: var(--paper-card);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+    }
+    .story-img-slot {
+      height: 152px;
+      margin-bottom: 10px;
+    }
+    .story-loc {
+      font-size: 11px;
+      color: var(--red-primary);
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .story-title {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      color: var(--red-deep);
+      margin-bottom: 7px;
+    }
+    .story-text {
+      font-size: 12.6px;
+      line-height: 1.7;
+      color: var(--ink-dark);
+      text-align: justify;
+      flex: 1;
+    }
+    .story-spirit {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      background: rgba(212, 175, 55, 0.14);
+      border-left: 3px solid var(--gold-primary);
+      font-size: 11.5px;
+      color: var(--red-deep);
+      font-weight: 600;
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 9px;
+      padding: 0 4px;
+    }
+    .carousel-nav-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: var(--paper-card);
+      color: var(--red-primary);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .carousel-nav-btn:active { background: var(--paper-warm); }
+    .carousel-indicator {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    /* ============================================================
+       第 5 页：趣味问答 + 点亮长征火炬互动致敬
+       ============================================================ */
+    .quiz-box {
+      background: var(--paper-card);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 11px;
+      padding: 11px 13px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 10px;
+    }
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 7px;
+    }
+    .quiz-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: #FFF9EE;
+      background: var(--red-primary);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .quiz-progress {
+      font-size: 11px;
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 7px;
+      border: 1px solid rgba(166, 28, 28, 0.22);
+      background: #FFFDF8;
+      color: var(--ink-dark);
+      font-size: 12.2px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .quiz-opt:hover { border-color: var(--gold-primary); }
+    .quiz-opt.correct {
+      background: rgba(34, 139, 34, 0.11);
+      border-color: #2E7D32;
+      color: #1B5E20;
+      font-weight: 700;
+    }
+    .quiz-opt.wrong {
+      background: rgba(198, 40, 40, 0.1);
+      border-color: #C62828;
+      color: #B71C1C;
+    }
+    .quiz-feedback {
+      margin-top: 7px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      padding: 6px 8px;
+      border-radius: 6px;
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok {
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--red-deep);
+      border-left: 3px solid var(--gold-primary);
+    }
+    .quiz-feedback.err {
+      background: rgba(198, 40, 40, 0.08);
+      color: #9B1C1C;
+    }
+    .quiz-next-btn {
+      margin-top: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--red-primary);
+      background: var(--red-primary);
+      color: #FFF;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    /* 点亮火炬 / 献花致敬区 */
+    .tribute-box {
+      background: linear-gradient(155deg, #9B1717 0%, #680C0C 100%);
+      border: 1.5px solid var(--gold-primary);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #FFF8EA;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(110, 14, 14, 0.25);
+    }
+    .torch-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .torch-icon-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.18);
+      border: 1.5px solid var(--gold-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.4s ease;
+    }
+    .torch-icon-circle.lit {
+      background: radial-gradient(circle, #FFE082 0%, #D4AF37 70%);
+      box-shadow: 0 0 24px rgba(255, 213, 79, 0.85);
+      transform: scale(1.08);
+    }
+    .tribute-count-text {
+      text-align: left;
+    }
+    .tribute-count-text .label {
+      font-size: 11px;
+      color: var(--gold-light);
+      opacity: 0.9;
+    }
+    .tribute-count-text .num {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 800;
+      color: #FFE49E;
+    }
+    .tribute-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-light);
+      background: linear-gradient(135deg, #E3BF4D 0%, #BA8C1D 100%);
+      color: #420707;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+      transition: transform 0.15s ease;
+    }
+    .tribute-btn:active { transform: scale(0.97); }
+
+    /* 飘落致敬花瓣 */
+    .petal-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      overflow: hidden;
+    }
+    .petal {
+      position: absolute;
+      font-size: 16px;
+      animation: petalFall 2.2s ease-out forwards;
+    }
+    @keyframes petalFall {
+      0% { transform: translateY(-10px) rotate(0deg) scale(0.7); opacity: 1; }
+      100% { transform: translateY(340px) rotate(260deg) scale(1.1); opacity: 0; }
+    }
+
+    /* ============================================================
+       第 6 页：尾页
+       ============================================================ */
+    .page-ending {
+      background: radial-gradient(circle at 50% 25%, #9E1818 0%, #6A0D0D 62%, #3D0606 100%);
+      color: #FFF8EA;
+    }
+    .ending-card {
+      margin: auto 0;
+      padding: 22px 18px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(212, 175, 55, 0.65);
+      background: rgba(58, 7, 7, 0.65);
+      backdrop-filter: blur(6px);
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+    .ending-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      color: var(--gold-light);
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+    .ending-desc {
+      font-size: 13px;
+      line-height: 1.85;
+      color: rgba(255, 244, 218, 0.92);
+      margin-bottom: 16px;
+      text-align: justify;
+    }
+    .ending-motto {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      color: #FFE394;
+      padding: 10px 12px;
+      border-top: 1px dashed rgba(212, 175, 55, 0.45);
+      border-bottom: 1px dashed rgba(212, 175, 55, 0.45);
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+    }
+    .credits-box {
+      font-size: 11.5px;
+      line-height: 1.75;
+      color: rgba(243, 227, 161, 0.8);
+      margin-bottom: 18px;
+    }
+    .replay-btn {
+      padding: 10px 28px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold-light);
+      background: transparent;
+      color: var(--gold-light);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .replay-btn:hover {
+      background: var(--gold-primary);
+      color: #420707;
+    }
+
+    /* ============================================================
+       弹窗（致敬海报弹窗 & 勋章弹窗）
+       ============================================================ */
+    .modal-mask {
+      position: absolute;
+      inset: 0;
+      z-index: 80;
+      background: rgba(20, 5, 5, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-mask.show {
+      display: flex;
+      animation: modalFade 0.3s ease;
+    }
+    @keyframes modalFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .poster-modal {
+      width: 100%;
+      max-width: 320px;
+      background: linear-gradient(165deg, #A61C1C 0%, #630A0A 100%);
+      border: 2px solid var(--gold-primary);
+      border-radius: 14px;
+      padding: 20px 18px;
+      color: #FFF8E6;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+    .poster-inner-border {
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 10px;
+      padding: 16px 12px;
+    }
+    .poster-rank {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      color: #FFE494;
+      margin: 8px 0;
+      line-height: 1.5;
+    }
+    .poster-rank strong {
+      font-size: 24px;
+      color: #FFF;
+      text-decoration: underline;
+      text-decoration-color: var(--gold-primary);
+    }
+    .poster-quote {
+      font-size: 12px;
+      line-height: 1.7;
+      color: rgba(255, 244, 218, 0.9);
+      margin-bottom: 14px;
+    }
+    .modal-close-btn {
+      padding: 8px 26px;
+      border-radius: 999px;
+      border: none;
+      background: var(--gold-primary);
+      color: #420707;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-wrapper">
+    <!-- 移动端容器（PC 端居中展示 375×667 手机模拟框） -->
+    <div class="phone-frame" id="phoneFrame">
+
+      <!-- ========================================================
+           【在此替换背景音乐】
+           将下方 <audio> 的 src 替换为你准备好的红色主题轻音乐路径，如 src="./music/bgm.mp3"
+           若暂未放置外部音频文件，点击右上角按钮将使用内置 Web Audio 舒缓旋律提示
+           ======================================================== -->
+      <audio id="bgmAudio" loop preload="none">
+        <!-- <source src="./bgm.mp3" type="audio/mpeg" /> -->
+      </audio>
+
+      <!-- 顶部固定导航：页面标题标徽 & 音乐开关 -->
+      <div class="top-bar">
+        <div class="top-badge on-dark" id="topBadge">
+          <span class="star-dot"></span>
+          <span id="pageLabel">01 / 06 · 红色序章</span>
+        </div>
+        <button class="music-btn muted" id="musicBtn" aria-label="背景音乐开关" title="点击开启/关闭背景音乐">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+        </button>
+      </div>
+
+      <!-- 右侧垂直页码指示点 -->
+      <div class="page-dots on-dark" id="pageDots" aria-label="页面导航">
+        <button class="dot-btn active" data-page="0" aria-label="第1页"></button>
+        <button class="dot-btn" data-page="1" aria-label="第2页"></button>
+        <button class="dot-btn" data-page="2" aria-label="第3页"></button>
+        <button class="dot-btn" data-page="3" aria-label="第4页"></button>
+        <button class="dot-btn" data-page="4" aria-label="第5页"></button>
+        <button class="dot-btn" data-page="5" aria-label="第6页"></button>
+      </div>
+
+      <!-- 底部向上滑/下一页提示箭头 -->
+      <button class="next-arrow on-dark" id="nextArrow" aria-label="下一页">
+        <span>上滑探索</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+
+      <!-- 花瓣/星火飘落容器 -->
+      <div class="petal-layer" id="petalLayer"></div>
+
+      <!-- ========================================================
+           主页面轨道（6页垂直翻页）
+           ======================================================== -->
+      <div class="pages-track" id="pagesTrack">
+
+        <!-- ================= 第 1 页：封面页 ================= -->
+        <section class="page page-cover active" data-index="0">
+          <!-- 【在此替换图片】封面大背景图（建议尺寸：750 × 1334 px，竖屏历史油画/山城红旗意境图） -->
+          <img
+            class="cover-bg-img"
+            alt="长征红军在重庆封面背景"
+            src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20680%20340%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22sky1%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%238C1818%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2248%25%22%20stop-color%3D%22%23D45735%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23F7C97E%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22sun1%22%20cx%3D%2250%25%22%20cy%3D%2255%25%22%20r%3D%2238%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23FFF7D1%22%20stop-opacity%3D%220.95%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%23F3C15A%22%20stop-opacity%3D%220.45%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23F3C15A%22%20stop-opacity%3D%220%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22680%22%20height%3D%22340%22%20fill%3D%22url%28%23sky1%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22480%22%20cy%3D%22145%22%20r%3D%22145%22%20fill%3D%22url%28%23sun1%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22480%22%20cy%3D%22145%22%20r%3D%2240%22%20fill%3D%22%23FFF3C4%22%20opacity%3D%220.92%22/%3E%0A%20%20%3C%21--%20%E7%A5%A5%E4%BA%91%20--%3E%0A%20%20%3Cpath%20d%3D%22M75%2C86%20Q105%2C68%20140%2C82%20Q165%2C68%20190%2C86%20Z%22%20fill%3D%22%23FDE7B2%22%20opacity%3D%220.28%22/%3E%0A%20%20%3Cpath%20d%3D%22M490%2C68%20Q525%2C52%20560%2C66%20Q585%2C54%20615%2C70%20Z%22%20fill%3D%22%23FDE7B2%22%20opacity%3D%220.25%22/%3E%0A%20%20%3C%21--%20%E8%BF%9C%E5%B1%B1%E5%B1%82%E5%8F%A0%20--%3E%0A%20%20%3Cpath%20d%3D%22M0%2C225%20Q110%2C135%20220%2C195%20T450%2C165%20T680%2C190%20L680%2C340%20L0%2C340%20Z%22%20fill%3D%22%236F1717%22%20opacity%3D%220.62%22/%3E%0A%20%20%3Cpath%20d%3D%22M0%2C255%20Q150%2C175%20290%2C225%20T540%2C195%20L680%2C225%20L680%2C340%20L0%2C340%20Z%22%20fill%3D%22%234B0D0D%22%20opacity%3D%220.82%22/%3E%0A%20%20%3C%21--%20%E6%99%A8%E9%9B%BE%20--%3E%0A%20%20%3Cellipse%20cx%3D%22340%22%20cy%3D%22245%22%20rx%3D%22340%22%20ry%3D%2226%22%20fill%3D%22%23FCE5B8%22%20opacity%3D%220.2%22/%3E%0A%20%20%3C%21--%20%E8%BF%91%E6%99%AF%E5%B1%B1%E5%9D%A1%E4%B8%8E%E7%BA%A2%E5%86%9B%E8%A1%8C%E5%86%9B%E5%8D%A1%E9%80%9A%E5%89%AA%E5%BD%B1%20--%3E%0A%20%20%3Cpath%20d%3D%22M0%2C285%20Q180%2C235%20370%2C268%20T680%2C255%20L680%2C340%20L0%2C340%20Z%22%20fill%3D%22%232B0707%22/%3E%0A%20%20%3C%21--%20%E6%97%97%E6%89%8B%E4%B8%8E%E9%A3%98%E6%89%AC%E7%BA%A2%E6%97%97%20--%3E%0A%20%20%3Cline%20x1%3D%22255%22%20y1%3D%22168%22%20x2%3D%22255%22%20y2%3D%22256%22%20stroke%3D%22%23F5D78A%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M255%2C168%20Q290%2C156%20324%2C174%20Q295%2C186%20255%2C194%20Z%22%20fill%3D%22%23E12525%22/%3E%0A%20%20%3Cpolygon%20points%3D%22274%2C175%20276%2C181%20282%2C181%20277%2C184%20279%2C190%20274%2C186%20269%2C190%20271%2C184%20266%2C181%20272%2C181%22%20fill%3D%22%23FDE073%22/%3E%0A%20%20%3C%21--%20%E8%A1%8C%E5%86%9B%E6%88%98%E5%A3%AB%E5%8D%A1%E9%80%9A%E5%89%AA%E5%BD%B1%20--%3E%0A%20%20%3Cg%20fill%3D%22%232B0707%22%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22150%22%20cy%3D%22246%22%20r%3D%227%22/%3E%3Cpath%20d%3D%22M142%2C254%20L158%2C254%20L162%2C282%20L138%2C282%20Z%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22195%22%20cy%3D%22240%22%20r%3D%227.5%22/%3E%3Cpath%20d%3D%22M186%2C248%20L204%2C248%20L208%2C278%20L182%2C278%20Z%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22248%22%20cy%3D%22236%22%20r%3D%228%22/%3E%3Cpath%20d%3D%22M238%2C245%20L258%2C245%20L262%2C276%20L234%2C276%20Z%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22305%22%20cy%3D%22242%22%20r%3D%227.5%22/%3E%3Cpath%20d%3D%22M296%2C250%20L314%2C250%20L317%2C278%20L293%2C278%20Z%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22355%22%20cy%3D%22248%22%20r%3D%227%22/%3E%3Cpath%20d%3D%22M347%2C256%20L363%2C256%20L366%2C282%20L344%2C282%20Z%22/%3E%0A%20%20%3C/g%3E%0A%3C/svg%3E"
+          />
+
+          <!-- 动态金色星光粒子 Canvas -->
+          <canvas id="starCanvas"></canvas>
+
+          <!-- 底部巴渝山城与长江剪影装饰 SVG -->
+          <svg class="cover-silhouette" viewBox="0 0 375 170" preserveAspectRatio="none">
+            <path d="M0,170 L0,96 Q45,52 95,88 T195,72 T290,94 Q335,66 375,86 L375,170 Z" fill="#320505" opacity="0.65"/>
+            <path d="M0,170 L0,118 L30,104 L55,122 L88,92 L120,126 L160,108 L188,82 L212,115 L258,100 L296,124 L335,102 L375,120 L375,170 Z" fill="#220303" opacity="0.9"/>
+            <!-- 纪念碑意象剪影 -->
+            <rect x="184" y="64" width="7" height="36" fill="#D4AF37" opacity="0.55"/>
+            <polygon points="187.5,54 183,64 192,64" fill="#D4AF37" opacity="0.75"/>
+            <path d="M0,150 Q95,140 190,152 T375,148" fill="none" stroke="rgba(212,175,55,0.28)" stroke-width="1.5"/>
+          </svg>
+
+          <div class="cover-content">
+            <div class="anim-item delay-1" style="display:flex;flex-direction:column;align-items:center;">
+              <div class="cover-emblem">
+                <!-- 五角星与山城纹章 -->
+                <svg width="38" height="38" viewBox="0 0 24 24" fill="#F3E3A1">
+                  <polygon points="12 2 14.9 8.6 22 9.3 16.6 14 18.2 21 12 17.3 5.8 21 7.4 14 2 9.3 9.1 8.6 12 2"/>
+                </svg>
+              </div>
+              <div class="cover-years">1934 — 1935 · 巴渝红色印记</div>
+            </div>
+
+            <div class="anim-item delay-2">
+              <h1 class="cover-title">长征红军在重庆</h1>
+              <p class="cover-subtitle">重温巴渝红色记忆 · 传承伟大长征精神<br/>追寻乌江、綦江与武陵山间的革命足迹</p>
+            </div>
+
+            <div class="cover-quote-box anim-item delay-3">
+              “雄关漫道真如铁，而今迈步从头越。”<br/>
+              红军主力与红二、六军团先后转战渝东南与渝南，在巴山渝水间铸就了永不褪色的精神丰碑。
+            </div>
+
+            <button class="start-btn anim-item delay-4" id="startJourneyBtn">
+              <span>开启红色之旅</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- ================= 第 2 页：历史背景简介 ================= -->
+        <section class="page" data-index="1">
+          <div class="corner-ornament corner-tl"></div>
+          <div class="corner-ornament corner-tr"></div>
+          <div class="corner-ornament corner-bl"></div>
+          <div class="corner-ornament corner-br"></div>
+
+          <div class="page-inner">
+            <div class="section-header anim-item delay-1">
+              <span class="section-tag">历史背景 · 巴渝烽火</span>
+              <h2 class="section-title">战略转移中的巴渝篇章</h2>
+              <div class="title-divider"><span></span></div>
+            </div>
+
+            <!-- 【在此替换图片】历史背景配图（建议尺寸：680 × 320 px，例如红军长征路线或渝东南山川遗址照片） -->
+            <div class="img-slot history-img-slot anim-item delay-2">
+              <img
+                alt="红军长征途经重庆历史意境图"
+                src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20680%20340%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22sky1%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%238C1818%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2248%25%22%20stop-color%3D%22%23D45735%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23F7C97E%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22sun1%22%20cx%3D%2250%25%22%20cy%3D%2255%25%22%20r%3D%2238%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23FFF7D1%22%20stop-opacity%3D%220.95%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%23F3C15A%22%20stop-opacity%3D%220.45%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23F3C15A%22%20stop-opacity%3D%220%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22680%22%20height%3D%22340%22%20fill%3D%22url%28%23sky1%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22480%22%20cy%3D%22145%22%20r%3D%22145%22%20fill%3D%22url%28%23sun1%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22480%22%20cy%3D%22145%22%20r%3D%2240%22%20fill%3D%22%23FFF3C4%22%20opacity%3D%220.92%22/%3E%0A%20%20%3C%21--%20%E7%A5%A5%E4%BA%91%20--%3E%0A%20%20%3Cpath%20d%3D%22M75%2C86%20Q105%2C68%20140%2C82%20Q165%2C68%20190%2C86%20Z%22%20fill%3D%22%23FDE7B2%22%20opacity%3D%220.28%22/%3E%0A%20%20%3Cpath%20d%3D%22M490%2C68%20Q525%2C52%20560%2C66%20Q585%2C54%20615%2C70%20Z%22%20fill%3D%22%23FDE7B2%22%20opacity%3D%220.25%22/%3E%0A%20%20%3C%21--%20%E8%BF%9C%E5%B1%B1%E5%B1%82%E5%8F%A0%20--%3E%0A%20%20%3Cpath%20d%3D%22M0%2C225%20Q110%2C135%20220%2C195%20T450%2C165%20T680%2C190%20L680%2C340%20L0%2C340%20Z%22%20fill%3D%22%236F1717%22%20opacity%3D%220.62%22/%3E%0A%20%20%3Cpath%20d%3D%22M0%2C255%20Q150%2C175%20290%2C225%20T540%2C195%20L680%2C225%20L680%2C340%20L0%2C340%20Z%22%20fill%3D%22%234B0D0D%22%20opacity%3D%220.82%22/%3E%0A%20%20%3C%21--%20%E6%99%A8%E9%9B%BE%20--%3E%0A%20%20%3Cellipse%20cx%3D%22340%22%20cy%3D%22245%22%20rx%3D%22340%22%20ry%3D%2226%22%20fill%3D%22%23FCE5B8%22%20opacity%3D%220.2%22/%3E%0A%20%20%3C%21--%20%E8%BF%91%E6%99%AF%E5%B1%B1%E5%9D%A1%E4%B8%8E%E7%BA%A2%E5%86%9B%E8%A1%8C%E5%86%9B%E5%8D%A1%E9%80%9A%E5%89%AA%E5%BD%B1%20--%3E%0A%20%20%3Cpath%20d%3D%22M0%2C285%20Q180%2C235%20370%2C268%20T680%2C255%20L680%2C340%20L0%2C340%20Z%22%20fill%3D%22%232B0707%22/%3E%0A%20%20%3C%21--%20%E6%97%97%E6%89%8B%E4%B8%8E%E9%A3%98%E6%89%AC%E7%BA%A2%E6%97%97%20--%3E%0A%20%20%3Cline%20x1%3D%22255%22%20y1%3D%22168%22%20x2%3D%22255%22%20y2%3D%22256%22%20stroke%3D%22%23F5D78A%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M255%2C168%20Q290%2C156%20324%2C174%20Q295%2C186%20255%2C194%20Z%22%20fill%3D%22%23E12525%22/%3E%0A%20%20%3Cpolygon%20points%3D%22274%2C175%20276%2C181%20282%2C181%20277%2C184%20279%2C190%20274%2C186%20269%2C190%20271%2C184%20266%2C181%20272%2C181%22%20fill%3D%22%23FDE073%22/%3E%0A%20%20%3C%21--%20%E8%A1%8C%E5%86%9B%E6%88%98%E5%A3%AB%E5%8D%A1%E9%80%9A%E5%89%AA%E5%BD%B1%20--%3E%0A%20%20%3Cg%20fill%3D%22%232B0707%22%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22150%22%20cy%3D%22246%22%20r%3D%227%22/%3E%3Cpath%20d%3D%22M142%2C254%20L158%2C254%20L162%2C282%20L138%2C282%20Z%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22195%22%20cy%3D%22240%22%20r%3D%227.5%22/%3E%3Cpath%20d%3D%22M186%2C248%20L204%2C248%20L208%2C278%20L182%2C278%20Z%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22248%22%20cy%3D%22236%22%20r%3D%228%22/%3E%3Cpath%20d%3D%22M238%2C245%20L258%2C245%20L262%2C276%20L234%2C276%20Z%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22305%22%20cy%3D%22242%22%20r%3D%227.5%22/%3E%3Cpath%20d%3D%22M296%2C250%20L314%2C250%20L317%2C278%20L293%2C278%20Z%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22355%22%20cy%3D%22248%22%20r%3D%227%22/%3E%3Cpath%20d%3D%22M347%2C256%20L363%2C256%20L366%2C282%20L344%2C282%20Z%22/%3E%0A%20%20%3C/g%3E%0A%3C/svg%3E"
+              />
+              <div class="img-slot-caption">
+                <span>巴渝山川间的红色征程</span>
+              </div>
+            </div>
+
+            <div class="paper-card anim-item delay-3">
+              <p>
+                1934年至1935年，中国工农红军在伟大长征途中先后两次进入今重庆境内。先是<span class="highlight-red">红三军（后与红六军团会师为红二、六军团）</span>纵横渝东南的<span class="highlight-red">酉阳、秀山、黔江、彭水</span>等地，创建了川黔边区革命根据地，牵制了大量国民党军力。
+              </p>
+              <p>
+                1935年1月遵义会议期间，中央红军主力<span class="highlight-red">红一军团二师</span>北出黔北进入<span class="highlight-red">綦江石壕</span>，直逼重庆南大门，有力掩护了中央机关休整和主力战略机动，在巴渝人民心中播下了永不熄灭的革命火种。
+              </p>
+            </div>
+
+            <div class="stat-row anim-item delay-4">
+              <div class="stat-box">
+                <div class="stat-num">1934—1935</div>
+                <div class="stat-label">转战巴渝年份</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">6+ 区县</div>
+                <div class="stat-label">酉阳/秀山/綦江等</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">两大主力</div>
+                <div class="stat-label">红二六军团与中央红军</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 第 3 页：长征在重庆 · 交互时间轴/足迹地图 ================= -->
+        <section class="page" data-index="2">
+          <div class="corner-ornament corner-tl"></div>
+          <div class="corner-ornament corner-tr"></div>
+          <div class="corner-ornament corner-bl"></div>
+          <div class="corner-ornament corner-br"></div>
+
+          <div class="page-inner">
+            <div class="section-header anim-item delay-1">
+              <span class="section-tag">核心交互 · 红色足迹</span>
+              <h2 class="section-title">巴渝长征交互足迹图</h2>
+              <div class="title-divider"><span></span></div>
+            </div>
+
+            <!-- 交互式巴渝行军路线示意图 SVG（非行政区划地图） -->
+            <div class="map-board anim-item delay-2">
+              <svg class="map-svg" viewBox="0 0 340 158" aria-label="巴渝长征足迹路线示意图">
+                <!-- 复古山水卷轴底框（艺术化路线示意，无行政边界） -->
+                <rect x="8" y="8" width="324" height="142" rx="10" fill="#F7EEDB" stroke="#C8A248" stroke-width="1.2"/>
+                <!-- 山峦示意曲线 -->
+                <path d="M18,128 Q68,88 118,118 T220,104 T322,122" fill="none" stroke="rgba(166,28,28,0.12)" stroke-width="2"/>
+                <!-- 长江与乌江示意水系 -->
+                <path d="M22,95 Q95,92 152,72 T290,46" fill="none" stroke="rgba(166,28,28,0.16)" stroke-width="4" stroke-linecap="round"/>
+                <path d="M165,86 Q218,112 268,126" fill="none" stroke="rgba(166,28,28,0.14)" stroke-width="3" stroke-dasharray="4 3"/>
+
+                <!-- 主城方位示意标注 -->
+                <circle cx="118" cy="82" r="3" fill="#9B7918" opacity="0.6"/>
+                <text x="118" y="73" text-anchor="middle" font-size="9.5" fill="#7D6257">巴渝腹地</text>
+
+                <!-- 红色足迹虚线 -->
+                <path d="M262,116 Q246,128 232,102" fill="none" stroke="#A61C1C" stroke-width="2" stroke-dasharray="4 3"/>
+                <path d="M232,102 Q208,85 276,92" fill="none" stroke="#A61C1C" stroke-width="2" stroke-dasharray="4 3"/>
+                <path d="M116,125 Q122,106 135,112" fill="none" stroke="#A61C1C" stroke-width="2" stroke-dasharray="4 3"/>
+
+                <!-- 节点 0：1934.05 酉阳南腰界 -->
+                <g class="map-node active" data-node="0">
+                  <circle class="map-node-ring" cx="258" cy="116" r="10"/>
+                  <circle class="map-node-dot" cx="258" cy="116" r="5.5"/>
+                  <text class="map-node-label" x="258" y="135" text-anchor="middle">酉阳南腰界</text>
+                </g>
+
+                <!-- 节点 1：1934.11 黔江/彭水 -->
+                <g class="map-node" data-node="1">
+                  <circle class="map-node-ring" cx="228" cy="92" r="10"/>
+                  <circle class="map-node-dot" cx="228" cy="92" r="5.5"/>
+                  <text class="map-node-label" x="215" y="80" text-anchor="middle">黔江·彭水</text>
+                </g>
+
+                <!-- 节点 2：1935.01 綦江石壕 -->
+                <g class="map-node" data-node="2">
+                  <circle class="map-node-ring" cx="122" cy="122" r="10"/>
+                  <circle class="map-node-dot" cx="122" cy="122" r="5.5"/>
+                  <text class="map-node-label" x="122" y="142" text-anchor="middle">綦江石壕</text>
+                </g>
+
+                <!-- 节点 3：1935.11 秀山 -->
+                <g class="map-node" data-node="3">
+                  <circle class="map-node-ring" cx="288" cy="100" r="10"/>
+                  <circle class="map-node-dot" cx="288" cy="100" r="5.5"/>
+                  <text class="map-node-label" x="292" y="88" text-anchor="middle">秀山转战</text>
+                </g>
+
+                <text x="324" y="22" text-anchor="end" font-size="8.5" fill="#8C7368">路线示意图 · 仅供学习参考</text>
+              </svg>
+            </div>
+
+            <!-- 4 个时间轴按钮（与地图联动） -->
+            <div class="timeline-tabs anim-item delay-3" id="timelineTabs">
+              <button class="timeline-tab active" data-node="0">
+                <span class="t-year">1934.05</span>
+                <span class="t-place">酉阳南腰界</span>
+              </button>
+              <button class="timeline-tab" data-node="1">
+                <span class="t-year">1934.06</span>
+                <span class="t-place">黔江·彭水</span>
+              </button>
+              <button class="timeline-tab" data-node="2">
+                <span class="t-year">1935.01</span>
+                <span class="t-place">綦江石壕</span>
+              </button>
+              <button class="timeline-tab" data-node="3">
+                <span class="t-year">1934—35</span>
+                <span class="t-place">秀山转战</span>
+              </button>
+            </div>
+
+            <!-- 节点动态详情卡片 -->
+            <div class="node-detail-card anim-item delay-4" id="nodeDetailCard">
+              <div class="node-detail-top">
+                <!-- 【在此替换图片】节点动态配图容器（建议尺寸：320 × 240 px） -->
+                <div class="img-slot node-thumb">
+                  <img id="nodeImg" alt="长征节点历史图片" src="" />
+                </div>
+                <div class="node-meta">
+                  <span class="node-time-pill" id="nodeTime">1934年5月 · 渝东南</span>
+                  <h3 id="nodeTitle">红三军建立南腰界革命根据地</h3>
+                  <div class="node-unit" id="nodeUnit">部队：中国工农红军第三军</div>
+                </div>
+              </div>
+              <p class="node-story" id="nodeStory"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 第 4 页：红色精神与人物故事 ================= -->
+        <section class="page" data-index="3">
+          <div class="corner-ornament corner-tl"></div>
+          <div class="corner-ornament corner-tr"></div>
+          <div class="corner-ornament corner-bl"></div>
+          <div class="corner-ornament corner-br"></div>
+
+          <div class="page-inner">
+            <div class="section-header anim-item delay-1">
+              <span class="section-tag">红色精神 · 人物故事</span>
+              <h2 class="section-title">巴渝大地上的赤诚诗篇</h2>
+              <div class="title-divider"><span></span></div>
+            </div>
+
+            <!-- 顶部故事切换 Tab -->
+            <div class="story-tabs anim-item delay-2" id="storyTabs">
+              <button class="story-tab-btn active" data-slide="0">石壕红军烈士墓</button>
+              <button class="story-tab-btn" data-slide="1">南腰界红旗飘</button>
+              <button class="story-tab-btn" data-slide="2">红星照耀渝东南</button>
+            </div>
+
+            <!-- 左右滑动卡片容器 -->
+            <div class="carousel-viewport anim-item delay-3" id="storyCarousel">
+              <div class="carousel-track" id="carouselTrack">
+
+                <!-- 故事卡片 1 -->
+                <article class="story-slide">
+                  <!-- 【在此替换图片】故事1配图（建议尺寸：640 × 300 px，如綦江石壕红军烈士墓图片） -->
+                  <div class="img-slot story-img-slot">
+                    <img
+                      alt="石壕红军烈士墓"
+                      src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20680%20340%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22sky4%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23355770%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%238EB4C4%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23F7E3B5%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22glow4%22%20cx%3D%2250%25%22%20cy%3D%2238%25%22%20r%3D%2242%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23FFF5C8%22%20stop-opacity%3D%220.85%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FFF5C8%22%20stop-opacity%3D%220%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22680%22%20height%3D%22340%22%20fill%3D%22url%28%23sky4%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22340%22%20cy%3D%22135%22%20r%3D%22160%22%20fill%3D%22url%28%23glow4%29%22/%3E%0A%20%20%3C%21--%20%E9%9D%92%E5%B1%B1%E8%83%8C%E6%99%AF%20--%3E%0A%20%20%3Cpath%20d%3D%22M0%2C250%20Q170%2C180%20340%2C220%20T680%2C205%20L680%2C340%20L0%2C340%20Z%22%20fill%3D%22%232A5442%22%20opacity%3D%220.72%22/%3E%0A%20%20%3C%21--%20%E8%8B%8D%E7%BF%A0%E6%9D%BE%E6%9F%8F%20--%3E%0A%20%20%3Cg%20fill%3D%22%231B3E30%22%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22150%2C275%20188%2C150%20226%2C275%22/%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22195%2C280%20228%2C175%20261%2C280%22/%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22419%2C280%20452%2C175%20485%2C280%22/%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22454%2C275%20492%2C150%20530%2C275%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3C%21--%20%E7%BA%AA%E5%BF%B5%E7%A2%91%E4%B8%BB%E4%BD%93%20--%3E%0A%20%20%3Crect%20x%3D%22265%22%20y%3D%22268%22%20width%3D%22150%22%20height%3D%2222%22%20rx%3D%223%22%20fill%3D%22%23B89B74%22/%3E%0A%20%20%3Crect%20x%3D%22290%22%20y%3D%22246%22%20width%3D%22100%22%20height%3D%2222%22%20rx%3D%222%22%20fill%3D%22%23D5BE9A%22/%3E%0A%20%20%3Cpolygon%20points%3D%22315%2C246%20326%2C88%20354%2C88%20365%2C246%22%20fill%3D%22%23F2E6D0%22%20stroke%3D%22%23C4A676%22%20stroke-width%3D%222%22/%3E%0A%20%20%3Cpolygon%20points%3D%22340%2C56%20346%2C72%20363%2C72%20349%2C82%20354%2C98%20340%2C88%20326%2C98%20331%2C82%20317%2C72%20334%2C72%22%20fill%3D%22%23D92525%22%20stroke%3D%22%23F6D57A%22%20stroke-width%3D%221.5%22/%3E%0A%20%20%3C%21--%20%E7%BA%AA%E5%BF%B5%E7%A2%91%E5%89%8D%E8%8A%B1%E6%9C%B5%20--%3E%0A%20%20%3Ccircle%20cx%3D%22315%22%20cy%3D%22264%22%20r%3D%225%22%20fill%3D%22%23E63946%22/%3E%3Ccircle%20cx%3D%22328%22%20cy%3D%22262%22%20r%3D%225%22%20fill%3D%22%23FFF8E7%22/%3E%0A%20%20%3Ccircle%20cx%3D%22352%22%20cy%3D%22262%22%20r%3D%225%22%20fill%3D%22%23FFF8E7%22/%3E%3Ccircle%20cx%3D%22365%22%20cy%3D%22264%22%20r%3D%225%22%20fill%3D%22%23E63946%22/%3E%0A%20%20%3Crect%20x%3D%220%22%20y%3D%22290%22%20width%3D%22680%22%20height%3D%2250%22%20fill%3D%22%23253E33%22/%3E%0A%3C/svg%3E"
+                    />
+                    <div class="img-slot-caption">
+                      <span>綦江石壕红军烈士墓</span>
+                    </div>
+                  </div>
+                  <div class="story-loc">📍 重庆綦江 · 石壕镇</div>
+                  <h3 class="story-title">跨越近九十载的军民守墓情</h3>
+                  <p class="story-text">
+                    1935年1月，中央红军红一军团二师转战石壕时，一名司务长和四名伤病员在掩护部队与群众中壮烈牺牲。当地村民冒着极大风险将五位红军遗体安葬于响水岩畔，并口耳相传“红军是为穷人打天下的好队伍”。此后近九十年间，赵家等石壕乡亲世代接力守护烈士墓，让红色记忆代代长青。
+                  </p>
+                  <div class="story-spirit">精神内核：军爱民、民拥军，生死相依的鱼水深情</div>
+                </article>
+
+                <!-- 故事卡片 2 -->
+                <article class="story-slide">
+                  <!-- 【在此替换图片】故事2配图（建议尺寸：640 × 300 px，如酉阳南腰界红三军司令部旧址图片） -->
+                  <div class="img-slot story-img-slot">
+                    <img
+                      alt="南腰界革命根据地"
+                      src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20680%20340%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22sky3%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23531313%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2260%25%22%20stop-color%3D%22%23A63429%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23F2C887%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22680%22%20height%3D%22340%22%20fill%3D%22url%28%23sky3%29%22/%3E%0A%20%20%3C%21--%20%E8%BF%9C%E5%B1%B1%20--%3E%0A%20%20%3Cpath%20d%3D%22M0%2C235%20Q160%2C175%20340%2C210%20T680%2C190%20L680%2C340%20L0%2C340%20Z%22%20fill%3D%22%233D1010%22%20opacity%3D%220.65%22/%3E%0A%20%20%3C%21--%20%E4%BC%A0%E7%BB%9F%E5%9B%9B%E5%90%88%E9%99%A2%E5%A4%A7%E9%99%A2%20--%3E%0A%20%20%3Crect%20x%3D%22115%22%20y%3D%22155%22%20width%3D%22450%22%20height%3D%22145%22%20fill%3D%22%23F2E2C4%22%20stroke%3D%22%234D2118%22%20stroke-width%3D%223%22/%3E%0A%20%20%3C%21--%20%E9%A3%9E%E6%AA%90%E9%9D%92%E7%93%A6%E5%B1%8B%E9%A1%B6%20--%3E%0A%20%20%3Cpath%20d%3D%22M85%2C160%20Q340%2C122%20595%2C160%20L570%2C115%20Q340%2C95%20110%2C115%20Z%22%20fill%3D%22%23382522%22/%3E%0A%20%20%3Cpath%20d%3D%22M85%2C160%20Q340%2C126%20595%2C160%22%20fill%3D%22none%22%20stroke%3D%22%23D4AF37%22%20stroke-width%3D%223%22/%3E%0A%20%20%3C%21--%20%E9%97%A8%E5%BB%8A%E7%BA%A2%E6%9F%B1%E4%B8%8E%E7%BA%A2%E7%81%AF%E7%AC%BC%20--%3E%0A%20%20%3Crect%20x%3D%22175%22%20y%3D%22160%22%20width%3D%2212%22%20height%3D%22140%22%20fill%3D%22%238E1A1A%22/%3E%0A%20%20%3Crect%20x%3D%22285%22%20y%3D%22160%22%20width%3D%2212%22%20height%3D%22140%22%20fill%3D%22%238E1A1A%22/%3E%0A%20%20%3Crect%20x%3D%22383%22%20y%3D%22160%22%20width%3D%2212%22%20height%3D%22140%22%20fill%3D%22%238E1A1A%22/%3E%0A%20%20%3Crect%20x%3D%22493%22%20y%3D%22160%22%20width%3D%2212%22%20height%3D%22140%22%20fill%3D%22%238E1A1A%22/%3E%0A%20%20%3Crect%20x%3D%22305%22%20y%3D%22205%22%20width%3D%2270%22%20height%3D%2295%22%20fill%3D%22%23591C16%22/%3E%0A%20%20%3C%21--%20%E6%9A%96%E5%85%89%E7%BA%A2%E7%81%AF%E7%AC%BC%20--%3E%0A%20%20%3Ccircle%20cx%3D%22235%22%20cy%3D%22182%22%20r%3D%2213%22%20fill%3D%22%23E6352B%22%20stroke%3D%22%23F7D57E%22%20stroke-width%3D%222%22/%3E%0A%20%20%3Ccircle%20cx%3D%22445%22%20cy%3D%22182%22%20r%3D%2213%22%20fill%3D%22%23E6352B%22%20stroke%3D%22%23F7D57E%22%20stroke-width%3D%222%22/%3E%0A%20%20%3C%21--%20%E7%BA%A2%E6%98%9F%E5%BE%BD%E7%AB%A0%20--%3E%0A%20%20%3Cpolygon%20points%3D%22340%2C164%20344%2C174%20355%2C174%20346%2C180%20349%2C190%20340%2C184%20331%2C190%20334%2C180%20325%2C174%20336%2C174%22%20fill%3D%22%23D92323%22/%3E%0A%20%20%3C%21--%20%E7%9F%B3%E6%9D%BF%E5%BA%AD%E9%99%A2%20--%3E%0A%20%20%3Crect%20x%3D%220%22%20y%3D%22298%22%20width%3D%22680%22%20height%3D%2242%22%20fill%3D%22%234E352D%22/%3E%0A%3C/svg%3E"
+                    />
+                    <div class="img-slot-caption">
+                      <span>酉阳南腰界革命根据地</span>
+                    </div>
+                  </div>
+                  <div class="story-loc">📍 重庆酉阳 · 南腰界镇</div>
+                  <h3 class="story-title">乌江东岸的红色星火根据地</h3>
+                  <p class="story-text">
+                    1934年5月，贺龙、关向应率红三军进驻酉阳南腰界。在这里，红军发动土家族、苗族和汉族群众建立苏维埃政权，成立游击队，打土豪分田地。军纪严明的红军战士把最后一碗米留作军粮、借百姓门板必归还，赢得了“红军是自家人”的真心拥护，南腰界成为川黔边闪耀的红色灯塔。
+                  </p>
+                  <div class="story-spirit">精神内核：民族团结、依靠群众、坚定信念的革命豪情</div>
+                </article>
+
+                <!-- 故事卡片 3 -->
+                <article class="story-slide">
+                  <!-- 【在此替换图片】故事3配图（建议尺寸：640 × 300 px，如红军长征转战武陵山区历史图片） -->
+                  <div class="img-slot story-img-slot">
+                    <img
+                      alt="红二六军团转战秀山黔江"
+                      src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20680%20340%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22sky2%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%233E6B65%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%2388B59B%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23F3DFB1%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22680%22%20height%3D%22340%22%20fill%3D%22url%28%23sky2%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22165%22%20cy%3D%2295%22%20r%3D%2234%22%20fill%3D%22%23FFF4C8%22%20opacity%3D%220.88%22/%3E%0A%20%20%3C%21--%20%E6%AD%A6%E9%99%B5%E7%BE%A4%E5%B1%B1%20--%3E%0A%20%20%3Cpath%20d%3D%22M0%2C210%20Q95%2C115%20200%2C175%20Q305%2C95%20430%2C170%20Q555%2C105%20680%2C185%20L680%2C340%20L0%2C340%20Z%22%20fill%3D%22%232F5949%22%20opacity%3D%220.72%22/%3E%0A%20%20%3Cpath%20d%3D%22M0%2C245%20Q130%2C170%20260%2C220%20T510%2C190%20L680%2C230%20L680%2C340%20L0%2C340%20Z%22%20fill%3D%22%23214437%22/%3E%0A%20%20%3C%21--%20%E5%B1%B1%E9%97%B4%E4%BA%91%E9%9B%BE%20--%3E%0A%20%20%3Cellipse%20cx%3D%22240%22%20cy%3D%22215%22%20rx%3D%22200%22%20ry%3D%2218%22%20fill%3D%22%23FFF8E2%22%20opacity%3D%220.34%22/%3E%0A%20%20%3Cellipse%20cx%3D%22490%22%20cy%3D%22200%22%20rx%3D%22170%22%20ry%3D%2216%22%20fill%3D%22%23FFF8E2%22%20opacity%3D%220.28%22/%3E%0A%20%20%3C%21--%20%E4%BC%A0%E7%BB%9F%E5%B7%9D%E4%B8%9C%E5%8D%97%E6%9C%A8%E5%B1%8B%E6%9D%91%E8%90%BD%20--%3E%0A%20%20%3Cg%20transform%3D%22translate%28260%2C205%29%22%3E%0A%20%20%20%20%3Cpolygon%20points%3D%220%2C32%2070%2C2%20140%2C32%22%20fill%3D%22%236D2E1E%22/%3E%0A%20%20%20%20%3Crect%20x%3D%2214%22%20y%3D%2232%22%20width%3D%22112%22%20height%3D%2250%22%20fill%3D%22%23E8D2AA%22%20stroke%3D%22%235A281A%22%20stroke-width%3D%222%22/%3E%0A%20%20%20%20%3Crect%20x%3D%2252%22%20y%3D%2246%22%20width%3D%2236%22%20height%3D%2236%22%20fill%3D%22%236D2E1E%22/%3E%0A%20%20%20%20%3Crect%20x%3D%2224%22%20y%3D%2244%22%20width%3D%2218%22%20height%3D%2218%22%20fill%3D%22%238C4A2F%22/%3E%0A%20%20%20%20%3Crect%20x%3D%2298%22%20y%3D%2244%22%20width%3D%2218%22%20height%3D%2218%22%20fill%3D%22%238C4A2F%22/%3E%0A%20%20%20%20%3C%21--%20%E5%B1%8B%E6%97%81%E7%BA%A2%E6%97%97%20--%3E%0A%20%20%20%20%3Cline%20x1%3D%22158%22%20y1%3D%22-15%22%20x2%3D%22158%22%20y2%3D%2282%22%20stroke%3D%22%23F4D37E%22%20stroke-width%3D%222.5%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M158%2C-15%20Q184%2C-24%20208%2C-10%20Q186%2C0%20158%2C6%20Z%22%20fill%3D%22%23C92222%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3C%21--%20%E5%89%8D%E6%99%AF%E6%A2%AF%E7%94%B0%E4%B8%8E%E6%9D%BE%E6%9E%9D%20--%3E%0A%20%20%3Cpath%20d%3D%22M0%2C295%20Q180%2C268%20370%2C290%20T680%2C278%20L680%2C340%20L0%2C340%20Z%22%20fill%3D%22%23173228%22/%3E%0A%3C/svg%3E"
+                    />
+                    <div class="img-slot-caption">
+                      <span>武陵山间的战略协同</span>
+                    </div>
+                  </div>
+                  <div class="story-loc">📍 重庆秀山 · 黔江 · 彭水</div>
+                  <h3 class="story-title">千里策应下的无畏转战</h3>
+                  <p class="story-text">
+                    红二、六军团木黄会师后，依托南腰界及秀山、黔江等武陵山险要地形，与数倍于己的敌军机智周旋。红军宣传抗日救亡主张，无数巴渝青年踊跃参军随军北上。他们用脚步丈量崇山峻岭，有力配合了中央红军长征，书写了忠诚与担当的壮丽篇章。
+                  </p>
+                  <div class="story-spirit">精神内核：顾全大局、敢于斗争、一往无前的英雄气概</div>
+                </article>
+
+              </div>
+
+              <div class="carousel-controls">
+                <button class="carousel-nav-btn" id="prevStoryBtn">← 上一个</button>
+                <span class="carousel-indicator" id="storyIndicator">1 / 3 · 支持左右滑动</span>
+                <button class="carousel-nav-btn" id="nextStoryBtn">下一个 →</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 第 5 页：趣味答题 + 致敬火炬互动页 ================= -->
+        <section class="page" data-index="4">
+          <div class="corner-ornament corner-tl"></div>
+          <div class="corner-ornament corner-tr"></div>
+          <div class="corner-ornament corner-bl"></div>
+          <div class="corner-ornament corner-br"></div>
+
+          <div class="page-inner">
+            <div class="section-header anim-item delay-1">
+              <span class="section-tag">红色传承 · 互动致敬</span>
+              <h2 class="section-title">党史问答与精神致敬</h2>
+              <div class="title-divider"><span></span></div>
+            </div>
+
+            <!-- 趣味问答区 -->
+            <div class="quiz-box anim-item delay-2">
+              <div class="quiz-header">
+                <span class="quiz-badge" id="quizBadge">红色小考 · 第 1/2 题</span>
+                <span class="quiz-progress" id="quizScoreText">已解锁勋章：0/2</span>
+              </div>
+              <div class="quiz-question" id="quizQuestion"></div>
+              <div class="quiz-options" id="quizOptions"></div>
+              <div class="quiz-feedback" id="quizFeedback"></div>
+            </div>
+
+            <!-- 点亮长征火炬 · 献花致敬区 -->
+            <div class="tribute-box anim-item delay-3">
+              <div class="torch-wrap">
+                <div class="torch-icon-circle" id="torchCircle">
+                  <!-- 火炬图标 SVG -->
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFE49E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2c1.8 2.4 3 4.4 3 6.2a3 3 0 1 1-6 0c0-1.8 1.2-3.8 3-6.2z" fill="#FFD54F"/>
+                    <path d="M9 12h6l-1.5 9h-3L9 12z"/>
+                    <line x1="8" y1="12" x2="16" y2="12"/>
+                  </svg>
+                </div>
+                <div class="tribute-count-text">
+                  <div class="label">巴渝儿女共同接力致敬</div>
+                  <div class="num"><span id="tributeCount">1935</span> 人次已致敬</div>
+                </div>
+              </div>
+              <button class="tribute-btn" id="tributeBtn">🔥 点亮长征火炬 · 献花致敬</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 第 6 页：尾页 ================= -->
+        <section class="page page-ending" data-index="5">
+          <div class="corner-ornament corner-tl"></div>
+          <div class="corner-ornament corner-tr"></div>
+          <div class="corner-ornament corner-bl"></div>
+          <div class="corner-ornament corner-br"></div>
+
+          <div class="page-inner">
+            <div class="ending-card anim-item delay-1">
+              <div style="margin-bottom:10px;">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="#F3E3A1">
+                  <polygon points="12 2 14.9 8.6 22 9.3 16.6 14 18.2 21 12 17.3 5.8 21 7.4 14 2 9.3 9.1 8.6 12 2"/>
+                </svg>
+              </div>
+              <h2 class="ending-title">走好新时代长征路</h2>
+              <p class="ending-desc">
+                九十余载岁月流转，昔日红军走过的石壕古道、南腰界山峦与乌江两岸，如今已焕发出勃勃生机。每一代人有每一代人的长征路，每一代人都要走好自己的长征路。让我们铭记巴渝大地上的红色足迹，把伟大长征精神化作奋进新时代的磅礴力量！
+              </p>
+              <div class="ending-motto">
+                “弘扬长征精神 · 赓续红色血脉”
+              </div>
+
+              <!-- 【在此修改制作小组信息】 -->
+              <div class="credits-box">
+                制作策划：峡谷三剑客研学小组<br/>
+                本作品仅供学习展示，非官方党史平台，史料参考公开党史文献。
+              </div>
+
+              <button class="replay-btn" id="replayBtn">↺ 重新浏览</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- 致敬励志海报 / 勋章弹窗 -->
+      <div class="modal-mask" id="modalMask" role="dialog" aria-modal="true">
+        <div class="poster-modal">
+          <div class="poster-inner-border">
+            <div id="modalBadgeIcon" style="margin-bottom:6px;">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="#FFE082">
+                <polygon points="12 2 14.9 8.6 22 9.3 16.6 14 18.2 21 12 17.3 5.8 21 7.4 14 2 9.3 9.1 8.6 12 2"/>
+              </svg>
+            </div>
+            <div style="font-size:11px; letter-spacing:2px; color:#F3E3A1;" id="modalTag">巴渝长征精神致敬海报</div>
+            <div class="poster-rank" id="modalTitle"></div>
+            <p class="poster-quote" id="modalDesc"></p>
+            <button class="modal-close-btn" id="modalCloseBtn">收下这份荣光</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="pc-hint">
+      <span>PC 预览模式（模拟 375×667 竖屏）</span>
+      <span>支持鼠标滚轮 / 键盘 ↑↓ / 点击右侧圆点翻页</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      /* ============================================================
+         1. 页面配置与核心状态
+         ============================================================ */
+      const PAGE_LABELS = [
+        "01 / 06 · 红色序章",
+        "02 / 06 · 历史背景",
+        "03 / 06 · 足迹地图",
+        "04 / 06 · 人物故事",
+        "05 / 06 · 互动致敬",
+        "06 / 06 · 砥砺前行"
+      ];
+      const DARK_PAGES = new Set([0, 5]); // 深色背景页（封面与尾页）
+
+      let currentPage = 0;
+      const totalPages = 6;
+      let isTransitioning = false;
+
+      const pagesTrack = document.getElementById("pagesTrack");
+      const pages = Array.from(document.querySelectorAll(".page"));
+      const dots = Array.from(document.querySelectorAll(".dot-btn"));
+      const pageDots = document.getElementById("pageDots");
+      const topBadge = document.getElementById("topBadge");
+      const pageLabel = document.getElementById("pageLabel");
+      const nextArrow = document.getElementById("nextArrow");
+      const phoneFrame = document.getElementById("phoneFrame");
+
+      function goToPage(index) {
+        if (index < 0 || index >= totalPages || index === currentPage) return;
+        currentPage = index;
+        pagesTrack.style.transform = `translateY(-${currentPage * 100}%)`;
+
+        pages.forEach((p, i) => p.classList.toggle("active", i === currentPage));
+        dots.forEach((d, i) => d.classList.toggle("active", i === currentPage));
+
+        const isDark = DARK_PAGES.has(currentPage);
+        topBadge.classList.toggle("on-dark", isDark);
+        pageDots.classList.toggle("on-dark", isDark);
+        nextArrow.classList.toggle("on-dark", isDark);
+        nextArrow.classList.toggle("hidden", currentPage === totalPages - 1);
+        pageLabel.textContent = PAGE_LABELS[currentPage];
+
+        isTransitioning = true;
+        setTimeout(() => { isTransitioning = false; }, 680);
+      }
+
+      // 绑定按钮与圆点跳转
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => goToPage(Number(dot.dataset.page)));
+      });
+      nextArrow.addEventListener("click", () => goToPage(currentPage + 1));
+      document.getElementById("startJourneyBtn").addEventListener("click", () => goToPage(1));
+      document.getElementById("replayBtn").addEventListener("click", () => goToPage(0));
+
+      // PC 滚轮翻页
+      let lastWheelTime = 0;
+      phoneFrame.addEventListener("wheel", (e) => {
+        const now = Date.now();
+        if (isTransitioning || now - lastWheelTime < 550) return;
+        if (Math.abs(e.deltaY) < 20) return;
+        lastWheelTime = now;
+        if (e.deltaY > 0) goToPage(currentPage + 1);
+        else goToPage(currentPage - 1);
+      }, { passive: true });
+
+      // 键盘上下键翻页
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown" || e.key === "PageDown") goToPage(currentPage + 1);
+        else if (e.key === "ArrowUp" || e.key === "PageUp") goToPage(currentPage - 1);
+      });
+
+      // 触摸上下滑动翻页（避免与第4页左右滑动冲突）
+      let touchStartX = 0;
+      let touchStartY = 0;
+      phoneFrame.addEventListener("touchstart", (e) => {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      phoneFrame.addEventListener("touchend", (e) => {
+        if (isTransitioning) return;
+        // 如果点击在故事轮播区域且主要是横向滑动，则不触发上下翻页
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dy) > 48 && Math.abs(dy) > Math.abs(dx) * 1.25) {
+          if (dy < 0) goToPage(currentPage + 1);
+          else goToPage(currentPage - 1);
+        }
+      }, { passive: true });
+
+      /* ============================================================
+         2. 封面动态星光粒子 Canvas
+         ============================================================ */
+      const starCanvas = document.getElementById("starCanvas");
+      const ctx = starCanvas.getContext("2d");
+      let particles = [];
+
+      function resizeCanvas() {
+        starCanvas.width = phoneFrame.clientWidth;
+        starCanvas.height = phoneFrame.clientHeight;
+        particles = Array.from({ length: 38 }, () => ({
+          x: Math.random() * starCanvas.width,
+          y: Math.random() * starCanvas.height,
+          r: Math.random() * 2.1 + 0.6,
+          vy: -(Math.random() * 0.45 + 0.15),
+          vx: (Math.random() - 0.5) * 0.25,
+          alpha: Math.random() * 0.65 + 0.25
+        }));
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      function renderParticles() {
+        ctx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -8) { p.y = starCanvas.height + 8; p.x = Math.random() * starCanvas.width; }
+          if (p.x < 0) p.x = starCanvas.width;
+          if (p.x > starCanvas.width) p.x = 0;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(243, 227, 161, ${p.alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(renderParticles);
+      }
+      renderParticles();
+
+      /* ============================================================
+         3. 第 3 页：长征在重庆交互足迹数据与联动
+         ============================================================ */
+      // 占位图生成工具（用户替换真实图片时，只需改下方对应节点的 imgSrc 字段即可）
+      function makePlaceholderSvg(label, accent) {
+        const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 240'>
+          <defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#9E1B1B'/><stop offset='100%' stop-color='#4B0808'/></linearGradient></defs>
+          <rect width='320' height='240' fill='url(#g)'/>
+          <path d='M0,185 Q80,120 175,165 T320,140 L320,240 L0,240 Z' fill='#2E0505' opacity='0.75'/>
+          <circle cx='160' cy='96' r='34' fill='${accent}' opacity='0.22'/>
+          <polygon points='160,72 167,90 186,90 171,101 176,119 160,108 144,119 149,101 134,90 153,90' fill='#F3E3A1'/>
+          <text x='160' y='208' text-anchor='middle' fill='#F3E3A1' font-size='16' font-family='serif'>${label}</text>
+        </svg>`;
+        return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+      }
+
+      const NODES_DATA = [
+        {
+          time: "1934年5月 · 酉阳南腰界",
+          title: "红三军开辟川黔边革命根据地",
+          unit: "部队：中国工农红军第三军（贺龙、关向应）",
+          story: "1934年5月，红三军由黔东进入重庆酉阳南腰界，召开重要会议确定建立川黔边苏区。红军深入发动土家族、苗族群众打土豪、分田地、建政权，创建了乌江以东最稳固的红色大本营。",
+          /* 【在此替换图片】可替换为酉阳南腰界真实历史图片路径 */
+          imgSrc: "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20680%20340%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22sky2%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%233E6B65%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%2388B59B%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23F3DFB1%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22680%22%20height%3D%22340%22%20fill%3D%22url%28%23sky2%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22165%22%20cy%3D%2295%22%20r%3D%2234%22%20fill%3D%22%23FFF4C8%22%20opacity%3D%220.88%22/%3E%0A%20%20%3C%21--%20%E6%AD%A6%E9%99%B5%E7%BE%A4%E5%B1%B1%20--%3E%0A%20%20%3Cpath%20d%3D%22M0%2C210%20Q95%2C115%20200%2C175%20Q305%2C95%20430%2C170%20Q555%2C105%20680%2C185%20L680%2C340%20L0%2C340%20Z%22%20fill%3D%22%232F5949%22%20opacity%3D%220.72%22/%3E%0A%20%20%3Cpath%20d%3D%22M0%2C245%20Q130%2C170%20260%2C220%20T510%2C190%20L680%2C230%20L680%2C340%20L0%2C340%20Z%22%20fill%3D%22%23214437%22/%3E%0A%20%20%3C%21--%20%E5%B1%B1%E9%97%B4%E4%BA%91%E9%9B%BE%20--%3E%0A%20%20%3Cellipse%20cx%3D%22240%22%20cy%3D%22215%22%20rx%3D%22200%22%20ry%3D%2218%22%20fill%3D%22%23FFF8E2%22%20opacity%3D%220.34%22/%3E%0A%20%20%3Cellipse%20cx%3D%22490%22%20cy%3D%22200%22%20rx%3D%22170%22%20ry%3D%2216%22%20fill%3D%22%23FFF8E2%22%20opacity%3D%220.28%22/%3E%0A%20%20%3C%21--%20%E4%BC%A0%E7%BB%9F%E5%B7%9D%E4%B8%9C%E5%8D%97%E6%9C%A8%E5%B1%8B%E6%9D%91%E8%90%BD%20--%3E%0A%20%20%3Cg%20transform%3D%22translate%28260%2C205%29%22%3E%0A%20%20%20%20%3Cpolygon%20points%3D%220%2C32%2070%2C2%20140%2C32%22%20fill%3D%22%236D2E1E%22/%3E%0A%20%20%20%20%3Crect%20x%3D%2214%22%20y%3D%2232%22%20width%3D%22112%22%20height%3D%2250%22%20fill%3D%22%23E8D2AA%22%20stroke%3D%22%235A281A%22%20stroke-width%3D%222%22/%3E%0A%20%20%20%20%3Crect%20x%3D%2252%22%20y%3D%2246%22%20width%3D%2236%22%20height%3D%2236%22%20fill%3D%22%236D2E1E%22/%3E%0A%20%20%20%20%3Crect%20x%3D%2224%22%20y%3D%2244%22%20width%3D%2218%22%20height%3D%2218%22%20fill%3D%22%238C4A2F%22/%3E%0A%20%20%20%20%3Crect%20x%3D%2298%22%20y%3D%2244%22%20width%3D%2218%22%20height%3D%2218%22%20fill%3D%22%238C4A2F%22/%3E%0A%20%20%20%20%3C%21--%20%E5%B1%8B%E6%97%81%E7%BA%A2%E6%97%97%20--%3E%0A%20%20%20%20%3Cline%20x1%3D%22158%22%20y1%3D%22-15%22%20x2%3D%22158%22%20y2%3D%2282%22%20stroke%3D%22%23F4D37E%22%20stroke-width%3D%222.5%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M158%2C-15%20Q184%2C-24%20208%2C-10%20Q186%2C0%20158%2C6%20Z%22%20fill%3D%22%23C92222%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3C%21--%20%E5%89%8D%E6%99%AF%E6%A2%AF%E7%94%B0%E4%B8%8E%E6%9D%BE%E6%9E%9D%20--%3E%0A%20%20%3Cpath%20d%3D%22M0%2C295%20Q180%2C268%20370%2C290%20T680%2C278%20L680%2C340%20L0%2C340%20Z%22%20fill%3D%22%23173228%22/%3E%0A%3C/svg%3E"
+        },
+        {
+          time: "1934年6月 · 黔江·彭水",
+          title: "转战武陵山腹地，播撒星火",
+          unit: "部队：中国工农红军第三军",
+          story: "红三军以南腰界为依托，数度北进彭水、黔江一带开展游击战争与群众工作，宣传中国共产党的抗日救国主张，打击地方反动武装，有力策应了中央苏区和主力部队。",
+          /* 【在此替换图片】可替换为黔江/彭水红色遗址图片路径 */
+          imgSrc: "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20680%20340%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22sky3%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23531313%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2260%25%22%20stop-color%3D%22%23A63429%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23F2C887%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22680%22%20height%3D%22340%22%20fill%3D%22url%28%23sky3%29%22/%3E%0A%20%20%3C%21--%20%E8%BF%9C%E5%B1%B1%20--%3E%0A%20%20%3Cpath%20d%3D%22M0%2C235%20Q160%2C175%20340%2C210%20T680%2C190%20L680%2C340%20L0%2C340%20Z%22%20fill%3D%22%233D1010%22%20opacity%3D%220.65%22/%3E%0A%20%20%3C%21--%20%E4%BC%A0%E7%BB%9F%E5%9B%9B%E5%90%88%E9%99%A2%E5%A4%A7%E9%99%A2%20--%3E%0A%20%20%3Crect%20x%3D%22115%22%20y%3D%22155%22%20width%3D%22450%22%20height%3D%22145%22%20fill%3D%22%23F2E2C4%22%20stroke%3D%22%234D2118%22%20stroke-width%3D%223%22/%3E%0A%20%20%3C%21--%20%E9%A3%9E%E6%AA%90%E9%9D%92%E7%93%A6%E5%B1%8B%E9%A1%B6%20--%3E%0A%20%20%3Cpath%20d%3D%22M85%2C160%20Q340%2C122%20595%2C160%20L570%2C115%20Q340%2C95%20110%2C115%20Z%22%20fill%3D%22%23382522%22/%3E%0A%20%20%3Cpath%20d%3D%22M85%2C160%20Q340%2C126%20595%2C160%22%20fill%3D%22none%22%20stroke%3D%22%23D4AF37%22%20stroke-width%3D%223%22/%3E%0A%20%20%3C%21--%20%E9%97%A8%E5%BB%8A%E7%BA%A2%E6%9F%B1%E4%B8%8E%E7%BA%A2%E7%81%AF%E7%AC%BC%20--%3E%0A%20%20%3Crect%20x%3D%22175%22%20y%3D%22160%22%20width%3D%2212%22%20height%3D%22140%22%20fill%3D%22%238E1A1A%22/%3E%0A%20%20%3Crect%20x%3D%22285%22%20y%3D%22160%22%20width%3D%2212%22%20height%3D%22140%22%20fill%3D%22%238E1A1A%22/%3E%0A%20%20%3Crect%20x%3D%22383%22%20y%3D%22160%22%20width%3D%2212%22%20height%3D%22140%22%20fill%3D%22%238E1A1A%22/%3E%0A%20%20%3Crect%20x%3D%22493%22%20y%3D%22160%22%20width%3D%2212%22%20height%3D%22140%22%20fill%3D%22%238E1A1A%22/%3E%0A%20%20%3Crect%20x%3D%22305%22%20y%3D%22205%22%20width%3D%2270%22%20height%3D%2295%22%20fill%3D%22%23591C16%22/%3E%0A%20%20%3C%21--%20%E6%9A%96%E5%85%89%E7%BA%A2%E7%81%AF%E7%AC%BC%20--%3E%0A%20%20%3Ccircle%20cx%3D%22235%22%20cy%3D%22182%22%20r%3D%2213%22%20fill%3D%22%23E6352B%22%20stroke%3D%22%23F7D57E%22%20stroke-width%3D%222%22/%3E%0A%20%20%3Ccircle%20cx%3D%22445%22%20cy%3D%22182%22%20r%3D%2213%22%20fill%3D%22%23E6352B%22%20stroke%3D%22%23F7D57E%22%20stroke-width%3D%222%22/%3E%0A%20%20%3C%21--%20%E7%BA%A2%E6%98%9F%E5%BE%BD%E7%AB%A0%20--%3E%0A%20%20%3Cpolygon%20points%3D%22340%2C164%20344%2C174%20355%2C174%20346%2C180%20349%2C190%20340%2C184%20331%2C190%20334%2C180%20325%2C174%20336%2C174%22%20fill%3D%22%23D92323%22/%3E%0A%20%20%3C%21--%20%E7%9F%B3%E6%9D%BF%E5%BA%AD%E9%99%A2%20--%3E%0A%20%20%3Crect%20x%3D%220%22%20y%3D%22298%22%20width%3D%22680%22%20height%3D%2242%22%20fill%3D%22%234E352D%22/%3E%0A%3C/svg%3E"
+        },
+        {
+          time: "1935年1月 · 綦江石壕",
+          title: "中央红军红一军团二师进驻石壕",
+          unit: "部队：中央红军红一军团二师（刘亚楼、陈光等）",
+          story: "遵义会议期间，中央红军先头部队北上进入重庆綦江石壕、羊角等地，造成北渡长江、威逼重庆之势，成功吸引了国民党重兵布防川南，保障了党中央在遵义的安全和战略转折。",
+          /* 【在此替换图片】可替换为綦江石壕红军长征遗址图片路径 */
+          imgSrc: "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20680%20340%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22sky4%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23355770%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%238EB4C4%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23F7E3B5%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22glow4%22%20cx%3D%2250%25%22%20cy%3D%2238%25%22%20r%3D%2242%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23FFF5C8%22%20stop-opacity%3D%220.85%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FFF5C8%22%20stop-opacity%3D%220%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22680%22%20height%3D%22340%22%20fill%3D%22url%28%23sky4%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22340%22%20cy%3D%22135%22%20r%3D%22160%22%20fill%3D%22url%28%23glow4%29%22/%3E%0A%20%20%3C%21--%20%E9%9D%92%E5%B1%B1%E8%83%8C%E6%99%AF%20--%3E%0A%20%20%3Cpath%20d%3D%22M0%2C250%20Q170%2C180%20340%2C220%20T680%2C205%20L680%2C340%20L0%2C340%20Z%22%20fill%3D%22%232A5442%22%20opacity%3D%220.72%22/%3E%0A%20%20%3C%21--%20%E8%8B%8D%E7%BF%A0%E6%9D%BE%E6%9F%8F%20--%3E%0A%20%20%3Cg%20fill%3D%22%231B3E30%22%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22150%2C275%20188%2C150%20226%2C275%22/%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22195%2C280%20228%2C175%20261%2C280%22/%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22419%2C280%20452%2C175%20485%2C280%22/%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22454%2C275%20492%2C150%20530%2C275%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3C%21--%20%E7%BA%AA%E5%BF%B5%E7%A2%91%E4%B8%BB%E4%BD%93%20--%3E%0A%20%20%3Crect%20x%3D%22265%22%20y%3D%22268%22%20width%3D%22150%22%20height%3D%2222%22%20rx%3D%223%22%20fill%3D%22%23B89B74%22/%3E%0A%20%20%3Crect%20x%3D%22290%22%20y%3D%22246%22%20width%3D%22100%22%20height%3D%2222%22%20rx%3D%222%22%20fill%3D%22%23D5BE9A%22/%3E%0A%20%20%3Cpolygon%20points%3D%22315%2C246%20326%2C88%20354%2C88%20365%2C246%22%20fill%3D%22%23F2E6D0%22%20stroke%3D%22%23C4A676%22%20stroke-width%3D%222%22/%3E%0A%20%20%3Cpolygon%20points%3D%22340%2C56%20346%2C72%20363%2C72%20349%2C82%20354%2C98%20340%2C88%20326%2C98%20331%2C82%20317%2C72%20334%2C72%22%20fill%3D%22%23D92525%22%20stroke%3D%22%23F6D57A%22%20stroke-width%3D%221.5%22/%3E%0A%20%20%3C%21--%20%E7%BA%AA%E5%BF%B5%E7%A2%91%E5%89%8D%E8%8A%B1%E6%9C%B5%20--%3E%0A%20%20%3Ccircle%20cx%3D%22315%22%20cy%3D%22264%22%20r%3D%225%22%20fill%3D%22%23E63946%22/%3E%3Ccircle%20cx%3D%22328%22%20cy%3D%22262%22%20r%3D%225%22%20fill%3D%22%23FFF8E7%22/%3E%0A%20%20%3Ccircle%20cx%3D%22352%22%20cy%3D%22262%22%20r%3D%225%22%20fill%3D%22%23FFF8E7%22/%3E%3Ccircle%20cx%3D%22365%22%20cy%3D%22264%22%20r%3D%225%22%20fill%3D%22%23E63946%22/%3E%0A%20%20%3Crect%20x%3D%220%22%20y%3D%22290%22%20width%3D%22680%22%20height%3D%2250%22%20fill%3D%22%23253E33%22/%3E%0A%3C/svg%3E"
+        },
+        {
+          time: "1934年底—1935年 · 秀山",
+          title: "木黄会师后协同转战秀山",
+          unit: "部队：红二、六军团（任弼时、贺龙等）",
+          story: "1934年10月红二、六军团木黄会师后，进一步拓展湘鄂川黔革命根据地，屡次进出重庆秀山洪安、雅江等地，军民合力抗敌，留下一串串感人至深的军民鱼水佳话。",
+          /* 【在此替换图片】可替换为秀山红军转战纪念地图片路径 */
+          imgSrc: "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20680%20340%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22sky5%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%237D1818%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%23CC5D3B%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FBE09F%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22river5%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23F6B96D%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23517A8C%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22680%22%20height%3D%22340%22%20fill%3D%22url%28%23sky5%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22515%22%20cy%3D%22115%22%20r%3D%2238%22%20fill%3D%22%23FFF4C2%22%20opacity%3D%220.9%22/%3E%0A%20%20%3C%21--%20%E5%B3%A1%E8%B0%B7%E4%B8%A4%E5%B2%B8%20--%3E%0A%20%20%3Cpath%20d%3D%22M0%2C130%20L210%2C185%20L265%2C260%20L0%2C295%20Z%22%20fill%3D%22%233D1919%22/%3E%0A%20%20%3Cpath%20d%3D%22M680%2C145%20L440%2C195%20L385%2C265%20L680%2C300%20Z%22%20fill%3D%22%234E221D%22/%3E%0A%20%20%3C%21--%20%E4%B9%8C%E6%B1%9F%E6%B1%9F%E6%B0%B4%20--%3E%0A%20%20%3Cpath%20d%3D%22M210%2C215%20Q340%2C235%20440%2C215%20L680%2C340%20L0%2C340%20Z%22%20fill%3D%22url%28%23river5%29%22%20opacity%3D%220.88%22/%3E%0A%20%20%3Cpath%20d%3D%22M240%2C260%20Q340%2C275%20430%2C262%22%20fill%3D%22none%22%20stroke%3D%22%23FFF4C8%22%20stroke-width%3D%222.5%22%20opacity%3D%220.6%22/%3E%0A%20%20%3Cpath%20d%3D%22M180%2C295%20Q340%2C312%20490%2C292%22%20fill%3D%22none%22%20stroke%3D%22%23FFF4C8%22%20stroke-width%3D%222%22%20opacity%3D%220.45%22/%3E%0A%20%20%3C%21--%20%E6%82%AC%E5%B4%96%E7%BA%A2%E6%97%97%20--%3E%0A%20%20%3Cline%20x1%3D%22158%22%20y1%3D%2262%22%20x2%3D%22158%22%20y2%3D%22178%22%20stroke%3D%22%23F8DA8A%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M158%2C62%20Q212%2C48%20264%2C72%20Q216%2C92%20158%2C102%20Z%22%20fill%3D%22%23DF2424%22/%3E%0A%20%20%3Cpolygon%20points%3D%22184%2C74%20187%2C82%20195%2C82%20189%2C87%20191%2C95%20184%2C90%20177%2C95%20179%2C87%20173%2C82%20181%2C82%22%20fill%3D%22%23FBE07A%22/%3E%0A%3C/svg%3E"
+        }
+      ];
+
+      const mapNodes = Array.from(document.querySelectorAll(".map-node"));
+      const timelineTabs = Array.from(document.querySelectorAll(".timeline-tab"));
+      const nodeTimeEl = document.getElementById("nodeTime");
+      const nodeTitleEl = document.getElementById("nodeTitle");
+      const nodeUnitEl = document.getElementById("nodeUnit");
+      const nodeStoryEl = document.getElementById("nodeStory");
+      const nodeImgEl = document.getElementById("nodeImg");
+      const nodeCardEl = document.getElementById("nodeDetailCard");
+
+      function selectFootprintNode(idx) {
+        const item = NODES_DATA[idx];
+        if (!item) return;
+
+        mapNodes.forEach((n, i) => n.classList.toggle("active", i === idx));
+        timelineTabs.forEach((t, i) => t.classList.toggle("active", i === idx));
+
+        nodeTimeEl.textContent = item.time;
+        nodeTitleEl.textContent = item.title;
+        nodeUnitEl.textContent = item.unit;
+        nodeStoryEl.textContent = item.story;
+        nodeImgEl.src = item.imgSrc;
+
+        // 重置卡片轻微切换动画
+        nodeCardEl.style.animation = "none";
+        nodeCardEl.offsetHeight;
+        nodeCardEl.style.animation = "fadeCard 0.32s ease";
+      }
+
+      mapNodes.forEach((n) => n.addEventListener("click", () => selectFootprintNode(Number(n.dataset.node))));
+      timelineTabs.forEach((t) => t.addEventListener("click", () => selectFootprintNode(Number(t.dataset.node))));
+      selectFootprintNode(0);
+
+      /* ============================================================
+         4. 第 4 页：故事卡片左右滑动与 Tab 切换
+         ============================================================ */
+      let currentSlide = 0;
+      const totalSlides = 3;
+      const carouselTrack = document.getElementById("carouselTrack");
+      const storyTabs = Array.from(document.querySelectorAll(".story-tab-btn"));
+      const storyIndicator = document.getElementById("storyIndicator");
+      const storyCarousel = document.getElementById("storyCarousel");
+
+      function goToSlide(idx) {
+        currentSlide = (idx + totalSlides) % totalSlides;
+        carouselTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+        storyTabs.forEach((btn, i) => btn.classList.toggle("active", i === currentSlide));
+        storyIndicator.textContent = `${currentSlide + 1} / ${totalSlides} · 支持左右滑动`;
+      }
+
+      storyTabs.forEach((btn) => btn.addEventListener("click", () => goToSlide(Number(btn.dataset.slide))));
+      document.getElementById("prevStoryBtn").addEventListener("click", () => goToSlide(currentSlide - 1));
+      document.getElementById("nextStoryBtn").addEventListener("click", () => goToSlide(currentSlide + 1));
+
+      let slideTouchX = 0;
+      let slideTouchY = 0;
+      storyCarousel.addEventListener("touchstart", (e) => {
+        slideTouchX = e.touches[0].clientX;
+        slideTouchY = e.touches[0].clientY;
+      }, { passive: true });
+      storyCarousel.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - slideTouchX;
+        const dy = e.changedTouches[0].clientY - slideTouchY;
+        if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+          e.stopPropagation();
+          if (dx < 0) goToSlide(currentSlide + 1);
+          else goToSlide(currentSlide - 1);
+        }
+      }, { passive: true });
+
+      /* ============================================================
+         5. 第 5 页：党史趣味问答 & 点亮火炬互动致敬
+         ============================================================ */
+      const QUIZ_LIST = [
+        {
+          question: "1. 1935年1月，中央红军红一军团二师北出黔北转战重庆哪一地区，留下了当地群众代代守护“红军烈士墓”的感人故事？",
+          options: ["A. 酉阳南腰界", "B. 綦江石壕", "C. 秀山洪安"],
+          answer: 1,
+          explain: "答对了！1935年1月中央红军转战綦江石壕，5位烈士长眠于响水岩，当地乡亲近九十年接力守墓。"
+        },
+        {
+          question: "2. 1934年5月，贺龙、关向应率领红三军进入重庆酉阳何处，建立了川黔边区革命根据地？",
+          options: ["A. 南腰界", "B. 龚滩古镇", "C. 金佛山"],
+          answer: 0,
+          explain: "答对了！红三军在酉阳南腰界建立川黔边区革命根据地，成为乌江东岸闪耀的红色灯塔！"
+        }
+      ];
+
+      let quizIdx = 0;
+      const solvedSet = new Set();
+      const quizBadge = document.getElementById("quizBadge");
+      const quizScoreText = document.getElementById("quizScoreText");
+      const quizQuestion = document.getElementById("quizQuestion");
+      const quizOptions = document.getElementById("quizOptions");
+      const quizFeedback = document.getElementById("quizFeedback");
+
+      function renderQuiz() {
+        const q = QUIZ_LIST[quizIdx];
+        quizBadge.textContent = `红色小考 · 第 ${quizIdx + 1}/${QUIZ_LIST.length} 题`;
+        quizScoreText.textContent = `已解锁勋章：${solvedSet.size}/${QUIZ_LIST.length}`;
+        quizQuestion.textContent = q.question;
+        quizFeedback.className = "quiz-feedback";
+        quizFeedback.innerHTML = "";
+        quizOptions.innerHTML = "";
+
+        q.options.forEach((optText, idx) => {
+          const btn = document.createElement("button");
+          btn.className = "quiz-opt";
+          btn.innerHTML = `<span>${optText}</span><span></span>`;
+          btn.addEventListener("click", () => handleQuizAnswer(idx, btn));
+          quizOptions.appendChild(btn);
+        });
+      }
+
+      function handleQuizAnswer(selectedIdx, btn) {
+        const q = QUIZ_LIST[quizIdx];
+        const allBtns = Array.from(quizOptions.querySelectorAll(".quiz-opt"));
+
+        if (selectedIdx === q.answer) {
+          allBtns.forEach((b) => (b.disabled = true));
+          btn.classList.add("correct");
+          btn.lastElementChild.textContent = "✓";
+          solvedSet.add(quizIdx);
+          quizScoreText.textContent = `已解锁勋章：${solvedSet.size}/${QUIZ_LIST.length}`;
+
+          quizFeedback.className = "quiz-feedback show ok";
+          const hasNext = quizIdx < QUIZ_LIST.length - 1;
+          quizFeedback.innerHTML = `<div>${q.explain}</div>` +
+            (hasNext
+              ? `<button class="quiz-next-btn" id="nextQuizBtn">挑战下一题 →</button>`
+              : `<div style="margin-top:4px;font-weight:700;">★ 恭喜你答对全部题目，荣获“巴渝红色记忆探索勋章”！</div>`);
+
+          if (hasNext) {
+            document.getElementById("nextQuizBtn").addEventListener("click", () => {
+              quizIdx++;
+              renderQuiz();
+            });
+          } else {
+            openModal(
+              "红色知识挑战通关勋章",
+              "荣获 <strong>“巴渝红星传人”</strong> 称号",
+              "你已顺利答对关于红军长征在重庆的全部问题！愿长征精神如星火般照亮你的前行之路。"
+            );
+          }
+        } else {
+          btn.classList.add("wrong");
+          btn.lastElementChild.textContent = "✕";
+          quizFeedback.className = "quiz-feedback show err";
+          quizFeedback.textContent = "差一点哦，再回想一下前面巴渝长征足迹再选一次吧！";
+        }
+      }
+      renderQuiz();
+
+      // 致敬火炬与海报弹窗
+      const STORAGE_KEY = "cq_longmarch_tribute_count";
+      let tributeCount = Number(localStorage.getItem(STORAGE_KEY)) || 1935;
+      const tributeCountEl = document.getElementById("tributeCount");
+      const torchCircle = document.getElementById("torchCircle");
+      const tributeBtn = document.getElementById("tributeBtn");
+      const petalLayer = document.getElementById("petalLayer");
+      tributeCountEl.textContent = tributeCount;
+
+      function spawnPetals() {
+        const symbols = ["🌸", "🌺", "✨", "⭐"];
+        for (let i = 0; i < 16; i++) {
+          const el = document.createElement("span");
+          el.className = "petal";
+          el.textContent = symbols[i % symbols.length];
+          el.style.left = `${Math.random() * 90 + 5}%`;
+          el.style.top = `${Math.random() * 25 + 10}%`;
+          el.style.animationDelay = `${Math.random() * 0.45}s`;
+          petalLayer.appendChild(el);
+          setTimeout(() => el.remove(), 2600);
+        }
+      }
+
+      tributeBtn.addEventListener("click", () => {
+        tributeCount += 1;
+        localStorage.setItem(STORAGE_KEY, String(tributeCount));
+        tributeCountEl.textContent = tributeCount;
+        torchCircle.classList.add("lit");
+        tributeBtn.textContent = "✨ 已点亮长征火炬 · 再次献花致敬";
+        spawnPetals();
+
+        setTimeout(() => {
+          openModal(
+            "巴渝长征精神致敬海报",
+            `你是第 <strong>${tributeCount}</strong> 位致敬者`,
+            "铭记红军转战巴渝的峥嵘岁月，向长征途中的英烈致以最崇高的敬意！弘扬伟大长征精神，走好属于我们这一代人的新时代长征路！"
+          );
+        }, 380);
+      });
+
+      /* ============================================================
+         6. 弹窗逻辑
+         ============================================================ */
+      const modalMask = document.getElementById("modalMask");
+      const modalTag = document.getElementById("modalTag");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalDesc = document.getElementById("modalDesc");
+
+      function openModal(tag, titleHtml, desc) {
+        modalTag.textContent = tag;
+        modalTitle.innerHTML = titleHtml;
+        modalDesc.textContent = desc;
+        modalMask.classList.add("show");
+      }
+      document.getElementById("modalCloseBtn").addEventListener("click", () => {
+        modalMask.classList.remove("show");
+      });
+      modalMask.addEventListener("click", (e) => {
+        if (e.target === modalMask) modalMask.classList.remove("show");
+      });
+
+      /* ============================================================
+         7. 右上角背景音乐开关（支持外部 <audio> 优先，无外链时内置庄重抒情纯音乐）
+         ============================================================ */
+      const musicBtn = document.getElementById("musicBtn");
+      const bgmAudio = document.getElementById("bgmAudio");
+      let isMusicPlaying = false;
+      let userManuallyMuted = false;
+      let audioCtx = null;
+      let masterGain = null;
+      let synthTimer = null;
+      let beatStep = 0;
+
+      // 庄重抒情的五声音阶主旋律（Hz，0 代表休止延音）
+      const MELODY_SEQ = [
+        392.00, 440.00, 523.25, 0,      659.25, 587.33, 523.25, 440.00,
+        392.00, 0,      329.63, 392.00, 440.00, 0,      0,      0,
+        523.25, 587.33, 659.25, 0,      783.99, 659.25, 587.33, 523.25,
+        440.00, 523.25, 392.00, 329.63, 293.66, 0,      0,      0
+      ];
+      // 温暖弦乐和弦伴奏（每 8 拍换一组和弦：C -> Am -> F -> G）
+      const CHORD_PROGRESSION = [
+        [130.81, 196.00, 261.63, 329.63],
+        [110.00, 164.81, 220.00, 261.63],
+        [174.61, 220.00, 261.63, 349.23],
+        [196.00, 246.94, 293.66, 392.00]
+      ];
+
+      function ensureAudioGraph() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return false;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = 0.9;
+
+          // 动态压缩器：保证手机/笔记本外放音量清晰饱满且不破音
+          const compressor = audioCtx.createDynamicsCompressor();
+          compressor.threshold.value = -18;
+          compressor.ratio.value = 4;
+
+          // 温暖低通滤波 + 柔和厅堂回声
+          const lp = audioCtx.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.frequency.value = 2600;
+
+          const delay = audioCtx.createDelay(1.0);
+          delay.delayTime.value = 0.28;
+          const fb = audioCtx.createGain();
+          fb.gain.value = 0.24;
+          const wet = audioCtx.createGain();
+          wet.gain.value = 0.3;
+
+          masterGain.connect(lp);
+          lp.connect(compressor);
+          lp.connect(delay);
+          delay.connect(fb);
+          fb.connect(delay);
+          delay.connect(wet);
+          wet.connect(compressor);
+          compressor.connect(audioCtx.destination);
+        }
+        return true;
+      }
+
+      function playPianoNote(freq, duration) {
+        const now = audioCtx.currentTime;
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc1.type = "triangle";
+        osc1.frequency.setValueAtTime(freq, now);
+        osc2.type = "sine";
+        osc2.frequency.setValueAtTime(freq * 2, now);
+
+        const subGain = audioCtx.createGain();
+        subGain.gain.value = 0.16;
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.26, now + 0.035);
+        gain.gain.exponentialRampToValueAtTime(0.08, now + 0.45);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc1.connect(gain);
+        osc2.connect(subGain);
+        subGain.connect(gain);
+        gain.connect(masterGain);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + duration + 0.05);
+        osc2.stop(now + duration + 0.05);
+      }
+
+      function playWarmPad(freqs, duration) {
+        const now = audioCtx.currentTime;
+        freqs.forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(f, now);
+
+          const peak = idx === 0 ? 0.055 : 0.032;
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(peak, now + 0.6);
+          gain.gain.linearRampToValueAtTime(peak * 0.75, now + duration - 0.6);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(masterGain);
+          osc.start(now);
+          osc.stop(now + duration + 0.05);
+        });
+      }
+
+      function startFallbackMelody() {
+        if (!ensureAudioGraph()) return;
+        stopFallbackMelody();
+
+        const runLoop = () => {
+          if (!isMusicPlaying) return;
+          const stepMs = 480;
+          const tick = () => {
+            if (!isMusicPlaying) return;
+            const idx = beatStep % MELODY_SEQ.length;
+            if (idx % 8 === 0) {
+              const chord = CHORD_PROGRESSION[Math.floor(idx / 8) % CHORD_PROGRESSION.length];
+              playWarmPad(chord, (stepMs * 8) / 1000);
+            }
+            const freq = MELODY_SEQ[idx];
+            if (freq > 0) {
+              playPianoNote(freq, 1.35);
+            }
+            beatStep++;
+          };
+          tick();
+          synthTimer = setInterval(tick, stepMs);
+        };
+
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().then(runLoop).catch(() => {});
+        } else {
+          runLoop();
+        }
+      }
+
+      function stopFallbackMelody() {
+        if (synthTimer) {
+          clearInterval(synthTimer);
+          synthTimer = null;
+        }
+      }
+
+      function setMusicState(playing) {
+        isMusicPlaying = playing;
+        musicBtn.classList.toggle("playing", isMusicPlaying);
+        musicBtn.classList.toggle("muted", !isMusicPlaying);
+
+        const hasExternalSource = bgmAudio.querySelector("source") || bgmAudio.getAttribute("src");
+        if (isMusicPlaying) {
+          if (hasExternalSource) {
+            bgmAudio.play().catch(() => startFallbackMelody());
+          } else {
+            startFallbackMelody();
+          }
+        } else {
+          bgmAudio.pause();
+          stopFallbackMelody();
+        }
+      }
+
+      musicBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        userManuallyMuted = isMusicPlaying;
+        setMusicState(!isMusicPlaying);
+      });
+
+      // 使用 click / touchend（浏览器标准用户激活事件）自动解锁音频，且避开音乐按钮本身防止二次反转
+      function autoStartMusicOnce(e) {
+        if (e.target && e.target.closest && e.target.closest("#musicBtn")) {
+          window.removeEventListener("click", autoStartMusicOnce);
+          window.removeEventListener("touchend", autoStartMusicOnce);
+          return;
+        }
+        if (!isMusicPlaying && !userManuallyMuted) {
+          setMusicState(true);
+        }
+        window.removeEventListener("click", autoStartMusicOnce);
+        window.removeEventListener("touchend", autoStartMusicOnce);
+      }
+      window.addEventListener("click", autoStartMusicOnce, { passive: true });
+      window.addEventListener("touchend", autoStartMusicOnce, { passive: true });
+    })();
+  </script>
+</body>
+</html>
